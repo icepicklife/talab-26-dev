@@ -1,0 +1,454 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile | {{ block.super }}{% endblock %}
+
+{% block styles %}
+<style>
+main {
+  overflow-x: hidden;
+  position: relative;
+  overflow-y: hidden;
+}
+
+.shapes {
+  position: absolute;
+  z-index: 1;
+}
+
+.shape1 {
+  left:-120px;
+  top:325px;
+}
+
+.shape2 {
+  top: 275px;
+  right: -95px;
+  rotate: 180deg;
+}
+
+.shape3 {
+  top: 500px;
+  right: -320px;
+}
+
+.shape4 {
+  left: -80px;
+  top: 850px;
+}
+
+.shape5 {
+  top: 850px;
+  right: -95px;
+}
+
+#hero {
+    padding: 120px 240px 0;
+    position: relative;
+}
+
+#hero .text-container {
+  display: flex;
+  flex-direction: row; 
+  justify-content: space-between; 
+  align-items: center;
+  gap: 20px; 
+  flex-wrap: wrap; 
+}
+
+#hero .text-container .col-1, .col-2 {
+  flex: 1 1 45%; 
+  max-width: 100%;
+}
+
+#hero .text-container .col-1 h1 {
+    font-size: var(--big-header-font-size);
+    line-height: var(--big-header-line-height);
+    font-weight:500;
+    overflow: hidden;
+}
+
+#hero .text-container .col-1 h1 span:nth-of-type(1) {
+    color: var(--green);
+}
+
+#hero .text-container .col-1 h1 span:nth-of-type(2) {
+    color: var(--green);
+}
+
+#hero .text-container .col-1 h1 span:nth-of-type(3) {
+    color: var(--green);
+}
+
+#hero .text-container .col-2 .desc {
+    margin: 0 0 32px;
+}
+
+#hero .tables-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    column-gap: 40px;
+    padding: 50px 20px;
+}
+
+#hero .tables-container th,
+#hero .tables-container td {
+    text-align: center;
+    font-family: "Fira Regular", sans-serif;
+}
+
+#enlisted-container {
+    position: relative;
+    overflow-x: hidden;
+    padding: 20px 192px 124px;
+}
+
+#enlisted-container .heading {
+    font-size: var(--header-font-size);
+    letter-spacing: var(--header-letter-spacing);
+    color: #DD702D;
+    font-family: "RL Aqva Black", sans-serif;
+
+    margin: 0 0;
+}
+
+#enlisted-container .classes-container {
+    display: grid;
+    width: fit-content;
+    margin: 0 auto 32px;
+    grid-template-columns: 1fr 1fr 1fr;
+    row-gap: 24px;
+    column-gap: 24px;
+}
+
+#enlisted-container > .button {
+    margin: 0 auto;
+    display: block;
+}
+
+#enlistment-status {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4rem 2rem 4rem 2rem;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+#enlistment-status .message {
+  border: 2px solid;
+  width: fit-content;
+  padding: 2rem;
+  box-shadow: 4px 4px 0px 0px #DD702D;
+}
+
+#enlistment-status .enlistment-incomplete .enlistment-status-text {
+  color: var(--red);
+  font-size: var(--title-font-size);
+  font-weight: 600;
+  font-family: '"EB Garamond", serif';
+}
+
+#enlistment-status .enlistment-complete .enlistment-status-text {
+  color: var(--green);
+  font-size: var(--title-font-size);
+  font-weight: 600;
+  font-family: '"EB Garamond", serif';
+}
+
+#enlistment-status .enlistment-over .enlistment-status-text {
+  color: var(--orange-400);
+  font-size: var(--title-font-size);
+  font-weight: 600;
+  font-family: '"EB Garamond", serif';
+}
+
+#enlistment-status .enlistment-info {
+  text-align: left;
+}
+
+#enlistment-status .enlistment-info p {
+  font-weight: 500;
+  font-size: var(--subtitle-font-size);
+}
+
+.enlisted-tag p {
+  color:#4B4B4B;
+}
+
+.class-card .class-info .enlisted-tag {
+  padding: 4px 8px;
+  background-color: #FFFFFF; /* updated background */
+  border-radius: 8px;
+  color: #4B4B4B; /* updated text color */
+  font-weight: 600;
+  text-transform: uppercase;
+  text-align: center;
+  font-size: var(--secondary-font-size);
+  letter-spacing: var(--secondary-letter-spacing);
+}
+
+.class-card .class-info .datetime-container .date {
+  background-color: #FFFFFF; /* updated per request */
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 26px;
+  color: #4B4B4B; /* updated per request */
+  font-weight: 600;
+  font-size: var(--secondary-font-size);
+  letter-spacing: var(--secondary-letter-spacing);
+}
+
+.class-type.talkpanel {
+  background-color: var(--yellow-20);
+}
+
+.speaker-card .details .name {
+  color: var(--teal);
+  text-align: left;
+  font-size: var(--secondary-font-size);
+  letter-spacing: var(--secondary-letter-spacing);
+  font-weight: 600;
+}
+
+.speaker-card .details .info {
+  color: var(--teal);
+  text-align: left;
+  font-size: var(--tertiary-font-size);
+  letter-spacing: var(--tertiary-letter-spacing);
+}
+
+table {
+    border-collapse: collapse;
+    background-color: var(--white);
+    box-shadow: 4px 4px 0px 0px #DD702D;
+    font-family: "Fira Regular", sans-serif;
+}
+
+th, td {
+  border: 1px solid #DD702D;
+    padding: 10px 12px;
+    text-align: center;
+    font-family: "Fira Regular", sans-serif;
+}
+
+th {
+    color: var(--green);
+    font-size: 20px;
+    font-weight: 600;
+    font-family: "Fira Regular", sans-serif;
+}
+
+tr th:first-child,
+tr td:first-child {
+    text-align: left;
+}
+
+/* Specific font styling for "Your Batch Number" and "Your Schedule" */
+table.batch-num th,
+table.schedule th {
+    font-family: "Fira Regular", sans-serif;
+}
+
+
+@media only screen and (max-width: 1026px) {
+  #hero {
+    padding: 2rem;
+    margin: auto;
+  }
+  .shapes {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 1050px) {
+  #enlisted-container {
+    padding-top: 5rem;
+  }
+  #enlisted-container .classes-container {
+    grid-template-columns: 1fr;
+  }
+  .shapes {
+    display: none;
+  }
+}
+@media only screen and (max-width: 768px) {
+  #hero {
+    padding: 2rem;
+    margin: auto;
+  }
+
+  #hero .text-container {
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  #enlisted-container {
+    padding: 2rem;
+    padding-top: 5rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h2.heading {
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .shapes {
+    display: none;
+  }
+}
+@media only screen and (max-width: 500px) {
+  #enlistment-status {
+    grid-template-columns: auto;
+  }
+  
+  #enlisted-container .classes-container {
+    grid-template-columns: 1fr;
+  }
+  .shapes {
+    display: none;
+  }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<img src="/static/components/talab24components/Circle%20Group%201.webp" class="shapes shape1">
+<img src="/static/components/talab24components/CyanStar.webp" class="shapes shape2">
+<img src="/static/components/talab24components/GreenWave.webp" class="shapes shape3">
+<img src="/static/components/talab24components/YellowStar.webp" class="shapes shape4">
+<img src="/static/components/talab24components/Circle%20Group%202.webp" class="shapes shape5">
+
+<div class="wrapper-all">
+  <div id="hero">
+      <div class="text-container">
+          <div class="col-1">
+              <h1>
+  <span style="font-family: 'RL Aqva Black','Work Sans',sans-serif; font-style: normal; color:#8CB33D;">Hi, <span style="color:#DD702D; font-family: 'RL Aqva Black','Work Sans',sans-serif; font-style: normal;">{{ student.surname }}</span></span><br />
+  <span style="font-family: 'RL Aqva Black','Work Sans',sans-serif; font-style: normal; color:#8CB33D;">Welcome</span><br/>
+  <span style="font-family: 'RL Aqva Black','Work Sans',sans-serif; font-style: normal; color:#8CB33D;">to <span style="color:#DD702D; font-family: 'RL Aqva Black','Work Sans',sans-serif; font-style: normal;">TALAB!</span></span>
+</h1>
+          </div>
+          <div class="col-2">
+              <p class="desc">
+                  This is the enlistment summary page. Here you can see your currently enlisted activities. To start enlisting, click the button below.
+              </p>
+              <a href="/enlist" class="button-anchor" id="enlist-in-activity">
+                  <button class="button m filled cyan enabled full-width">Enlist in an Activity</button>
+              </a>
+          </div>
+      </div>
+
+      <div class="tables-container">
+          <table class="batch-num">
+              <thead>
+                  <tr>
+                      <th>Your Batch Number</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr>
+                      <td>{% if batch %}{{ batch.batch_number }}{% else %}-{% endif %}</td>
+                  </tr>
+              </tbody>
+          </table>
+
+          <table class="schedule">
+              <thead>
+                  <tr>
+                      <th>Your Schedule</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr>
+                      <td>{% if batch.start_date and batch.end_date %}{{ batch.start_date }} - {{ batch.end_date }}{% else %}-{% endif %}</td>
+                  </tr>
+              </tbody>
+          </table>
+      </div>
+  </div>
+
+  <div id="enlistment-status">
+      {% if is_complete %}
+      <div class="enlistment-info enlistment-complete">
+        <p class="enlistment-status-text">Complete Enlistment</p>
+        <p>You have reached the maximum activity enrollment limit.</p>
+      </div>
+      {% else %}
+      <div class="enlistment-info enlistment-incomplete">
+        <p class="enlistment-status-text">Incomplete Enlistment</p>
+        <p>You haven't met the necessary TALAB hours.</p>
+        <p style="color: var(--red)">Please enroll in additional activities.</p>
+      </div>
+      {% endif %}
+      
+      <div class="notice">
+      {% if messages %}
+        {% for msg in messages %}
+          <p class="message {{msg.tags}}">{{msg}}</p>
+        {% endfor %}
+      {% endif %}
+      </div>
+  </div>
+  
+  {% if attended_hours.seconds > 0 %}
+  <div id="enlisted-container">
+    <h2 class="heading">Your Attended Activities</h2>
+
+    <div class="classes-container">
+        {% for activity in attended %}
+            {% include 'components/class-card.html' with activity=activity is_attended=True %}
+        {% endfor %}
+    </div>
+
+  </div>
+  {% endif %}
+  
+  {% if organized_activities is not None and organized_activities.length != 0 %}
+  <div id="enlisted-container">
+    <h2 class="heading">Your Organized Activities</h2>
+    
+  <div class="classes-container">
+        {% for activity in organized_activities %}
+            {% include 'components/class-card.html' with activity=activity role='Organizer' %}
+        {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if volunteered_activities is not None and volunteered_activities.length != 0 %}
+  <div id="enlisted-container">
+    <h2 class="heading">Your Volunteered Activities</h2>
+
+
+    <div class="classes-container">
+        {% for activity in volunteered_activities %}
+            {% include 'components/class-card.html' with activity=activity.activity role='Volunteer' %}
+        {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if enlisted is not None and enlisted.length != 0 %}
+  <div id="enlisted-container">
+      <h2 class="heading">Your Enlisted Activities</h2>
+      <div class="classes-container">
+          {% if enlisted.length != 0 %}
+            {% for enlistment in enlisted %}
+                {% include 'components/class-card.html' with activity=enlistment.activity is_enlisted=True %}
+            {% endfor %}
+          {% endif %}
+      </div>
+
+      <a href="/enlist" class="button-anchor" id="enlist-more-activity">
+          <button class="button m filled cyan enabled full-width">Enlist in More Activities</button>
+      </a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

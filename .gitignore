@@ -1,0 +1,61 @@
+**/.vscode
+**/__pycache__
+*.pyc
+/__pycache__
+**/migrations
+
+**/docs
+
+# General
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Icon must end with two \r
+Icon
+
+# Thumbnails
+._*
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+*.pyc
+
+db.sqlite3
+sqlite3.db
+*.db
+.env*
+*.csv
+*migration.json
+
+/myenv
+/csvs
+client_secret.json
+debug.log
+enlist.log
+/gen
+/static
+client_secret.json
+client_secret_98868431242-0o1f9m68at8f75litl0hh7c86h54h9rg.apps.googleusercontent.com-2.json
+enlist.log
+talab/a-settings.py
+talab/ab-wsgi.py
+talab/bsettings.py
+talab/psettings.py
+enlist.log
+client_secret.json
+*.log
+*.json

@@ -1,0 +1,523 @@
+{% extends 'base.html' %}
+{% load cache %}
+{% block styles %}
+<style>
+#hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+    align-items: center;
+    padding: 72px 192px;
+}
+
+#hero .col-1 .welcome {
+    color: var(--brand-primary-orange, #FCB042);
+    font-size: var(--header-font-size);
+    letter-spacing: var(--header-letter-spacing);
+    font-weight: bold;
+    margin: 0 0 20px;
+}
+
+#hero .col-1 .desc {
+    margin: 0 0 32px;
+}
+
+#hero .col-1 .button-group {
+    display: flex;
+    flex-flow: row nowrap;
+    column-gap: 32px;
+}
+
+#hero .col-2 {
+    height: 315px;
+    background-color: gray;
+}
+
+.text-container {
+    display: grid;
+    grid-template-rows: min-content 1fr;
+    column-gap: 120px;
+    align-items: flex-start;
+    padding: 72px 150px 110px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.text-container .deco-circles {
+    position: relative;
+    margin-top: 36px;
+}
+
+.text-container .title,
+.text-container .subtitle,
+.text-container .year {
+    font-size: var(--big-header-font-size);
+    line-height: var(--big-header-line-height);
+    max-width: 720px;
+}
+
+.text-container .title {
+    color: var(--blue);
+}
+
+.text-container .subtitle {
+    color: transparent;
+    -webkit-text-stroke: var(--big-header-text-stroke-width) var(--blue);
+}
+
+.text-container .year {
+    font-size: 128px;
+    color: var(--blue);
+}
+
+.text-container .desc {
+    margin: 64px 0 0 256px;
+    max-width: 500px;
+}
+
+.text-container .deco-single-circle {
+    right: -124px;
+    top: 50%;
+    transform: translate(0, -50%);
+}
+
+.desc p {
+  line-height: 24px;
+}
+
+.schedule-wrapper {
+  margin-top: 10%;
+  display: grid;
+  grid-template-rows: min-content 1fr;
+  gap: 1.25rem;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+.schedule-wrapper h1 {
+  color: #DD702D; /* updated to requested schedule color */
+  font-weight: 400;
+  font-size: var(--big-header-font-size);
+  font-family: 'RL Aqva Black', 'Work Sans', sans-serif;
+  font-style: normal;
+  font-synthesis: none;
+}
+
+.week-buttons {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  margin: 0 auto 2rem auto;
+  gap: 0.5rem;
+}
+
+.class-card-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 843px;
+  width: fit-content;
+  margin: 0 auto 24px;
+}
+
+.class-card {
+  justify-self: stretch;
+}
+
+.search-wrapper {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  width: fit-content;
+  margin: 0 auto 2rem auto;
+}
+
+/* Dropdown layering override */
+.search-wrapper .filter-dropdown { position: relative; z-index: 300; }
+.search-wrapper .filter-dropdown .option-container { z-index: 350; }
+
+/* Transparent backgrounds for filter dropdown and search */
+.search-wrapper .filter-dropdown .select input {
+  background-color: transparent;
+}
+
+.search-wrapper .filter-search .search-bar {
+  background-color: transparent;
+}
+
+#pagination-container {
+  margin: 2rem 0;
+  padding: 0 12px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#pagination-container .page-numbers {
+  display: inline-flex;
+  justify-content: center;
+}
+
+@media screen and (max-width: 576px) {
+  #pagination-container {
+    margin: 1rem 0;
+    padding: 0 8px;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  
+}
+
+@media screen and (max-width: 992px) {
+  .class-card-container {
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+  }
+}
+
+@media screen and (max-width: 816px) {
+  .week-buttons {
+    display: grid;
+    grid-template-columns: max-content;
+    justify-content: center;
+    width: 75%;
+    margin: auto;
+    gap: 1rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+
+}
+
+@media screen and (max-width: 576px) {
+  .class-card-container {
+    grid-template-columns: 1fr;
+  }
+  .search-wrapper {
+    flex-flow: column;
+  }
+}
+
+/* Loading state styles */
+#enlist-content.loading {
+  opacity: 0.6;
+  pointer-events: none;
+  position: relative;
+}
+
+#enlist-content.loading::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #DD702D;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  z-index: 100;
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+</style>
+{% endblock %}
+{% block content %}
+  <div>
+    <!-- <div id="hero" class="main-wrapper">
+      <div class="text-container">
+        <h1 class="title">TALAB</h1>
+        <h1 class="subtitle">Classes</h1>
+        <h1 class="year">'23</h1>
+      </div>
+      <div class="desc">
+        <p>
+          Lorem ipsum dolor sit amet, officia excepteur ex fugiat 
+          reprehenderit enim labore culpa sint ad nisi Lorem pariatur 
+          mollit ex esse exercitation amet. Nisi anim cupidatat excepteur 
+          officia. Reprehenderit nostrud nostrud ipsum Lorem est aliquip 
+          amet voluptate voluptate dolor minim nulla est proident. 
+          Nostrud officia pariatur ut officia. Sit irure elit esse ea 
+          nulla sunt ex occaecat reprehenderit commodo officia dolor Lorem 
+          duis laboris cupidatat officia voluptate. Culpa proident 
+          adipisicing id nulla nisi laboris ex in Lorem sunt duis officia 
+          eiusmod. Aliqua reprehenderit commodo ex non excepteur duis sunt 
+          velit enim. Voluptate laboris sint cupidatat ullamco ut ea 
+          consectetur et est culpa et culpa duis.
+        </p>
+        <br/>
+        <div>
+          <a href="/enlistment">
+          <button class="button filled m black enabled" onclick="$('#button-test-container .button').removeClass('s').removeClass('m').removeClass('l').addClass('s')">Go to Enlistment Summary</button>
+          </a>
+        </div>
+      </div>
+    </div> -->
+    <div class="schedule-wrapper">
+      <div>
+        <h1>Schedule</h1>
+      </div>
+      {% cache 900 filter-bars %}
+      <div class="week-buttons">
+        <button id="bothweeks" class="button outlined m teal enabled " onclick="toggleSelected(this, '')">Both Weeks</button>
+        <button id="week1" class="button outlined m teal enabled " onclick="toggleSelected(this, 'week1')">Week 1 (October 13-18)</button>
+        <button id="week2" class="button outlined m teal enabled " onclick="toggleSelected(this, 'week2')">Week 2 (October 19-31)</button>
+      </div>
+      <div class="search-wrapper">
+        {% include 'components/filter-dropdown.html' %}
+        {% comment %} <div>
+          <select id="activity_type" name="activity_type" onchange="filterClassesByType()">
+            <option value="" selected>Filter by Activity Type</option>
+            {% for class_type in class_types %}
+              <option value="{{ class_type }}" 
+              {% if request.GET.activity_type == class_type %} selected {% endif %}
+              >{{ class_type }}</option>
+            {% endfor %}
+          </select>
+        </div> {% endcomment %}
+        {% include 'components/filter-search.html' %}
+  <a href="{% url 'enlistment' %}"><button class="button filled m cyan enabled" type="button">Clear Search</button></a>
+      {% endcache %}
+      </div>
+      <div id="enlist-content">
+        <div class="class-card-container">
+          {% include 'components/class-cards-list-enlist.html' %}
+        </div>
+        
+        {% if is_paginated %}
+          <div id="pagination-container">
+            {% include 'components/page-numbers.html' %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endblock %}
+{% block scripts %}
+<script>
+
+  function selectOnLoad() {
+    const url = new URL(window.location.href);
+    const date = url.searchParams.get('date');
+    const search = url.searchParams.get('q');
+    const activity_type = url.searchParams.get('activity_type');
+    $('.week-buttons .button').removeClass('filled');
+    if(date === null) {
+      
+    } else if (date == "week1") {
+      $('#week1').removeClass('outlined').addClass('filled');
+    } else if (date == "week2") {
+      $('#week2').removeClass('outlined').addClass('filled');
+    } else {
+      $('#bothweeks').removeClass('outlined').addClass('filled');
+    }
+    
+    if(search === null) {
+
+    } else {
+      window.location.hash = "#classes-header"
+    }
+
+    if(activity_type === null) {
+
+    } else {
+      const input = document.getElementById('input');
+      input.value = activity_type;
+      window.location.hash = "#classes-header"
+    }
+  }
+
+  function filterClassesByType() {
+    const url = new URL(window.location.href);
+    const activity_type = $('#input').val(); 
+    url.searchParams.set('activity_type', activity_type);
+
+    url.searchParams.delete('page');
+    window.location.href = url.toString();
+
+     
+}
+
+  function selectOption(value) {
+    const input = document.getElementById('input');
+    input.value = value; 
+    const url = new URL(window.location.href);
+    url.searchParams.set('activity_type', value);
+    url.searchParams.delete('page');
+    window.location.href = url.toString();
+    toggleDropdown(); 
+  }
+
+  function searchClasses() {
+    search_term = $('.search-bar').val(); 
+    const url = new URL(window.location.href);
+    url.searchParams.set('q', search_term)
+
+    url.searchParams.delete('page');
+    window.location.href = url.toString();
+  }
+
+  function toggleSelected(button, week) {
+    $('.schedule-wrapper .button').removeClass('selected');
+    
+    $(button).addClass('selected');
+    const url = new URL(window.location.href);
+    url.searchParams.set('date', week);
+    url.searchParams.delete('page')
+
+    window.location.href = url.toString();
+  }
+
+  // AJAX Pagination functionality
+  function loadPage(pageNumber) {
+    // Show loading state
+    $('#enlist-content').addClass('loading');
+    
+    // Get current URL parameters
+    const currentUrl = new URL(window.location.href);
+    const searchParams = new URLSearchParams(currentUrl.search);
+    searchParams.set('page', pageNumber);
+    
+    // Make AJAX request
+    $.ajax({
+      url: '{% url "enlistment-ajax" %}',
+      type: 'GET',
+      data: Object.fromEntries(searchParams),
+      dataType: 'json',
+      headers: {
+        'X-Requested-With': 'XMLHttpRequest',
+      },
+      beforeSend: function(xhr, settings) {
+        // Get CSRF token
+        const csrftoken = $('[name=csrfmiddlewaretoken]').val() || 
+                         document.querySelector('[name=csrfmiddlewaretoken]')?.value ||
+                         getCookie('csrftoken');
+        if (csrftoken) {
+          xhr.setRequestHeader("X-CSRFToken", csrftoken);
+        }
+      },
+      success: function(response) {
+        if (response.success) {
+          // Update class cards
+          $('.class-card-container').html(response.class_cards_html);
+          
+          // Update pagination
+          if (response.total_pages > 1) {
+            $('#pagination-container').html(response.pagination_html);
+            $('#pagination-container').show();
+          } else {
+            $('#pagination-container').hide();
+          }
+          
+          // Update URL without page reload
+          currentUrl.searchParams.set('page', pageNumber);
+          window.history.pushState({page: pageNumber}, '', currentUrl.toString());
+          
+          // Scroll to top of schedule section
+          document.querySelector('.schedule-wrapper').scrollIntoView({ 
+            behavior: 'smooth' 
+          });
+          
+          // Re-bind pagination event handlers
+          bindPaginationEvents();
+        } else {
+          console.error('AJAX pagination failed:', response.error);
+          // Fallback to regular page load
+          window.location.href = currentUrl.toString();
+        }
+      },
+      error: function(xhr, status, error) {
+        console.error('AJAX pagination error:', {
+          status: xhr.status,
+          statusText: xhr.statusText,
+          error: error,
+          response: xhr.responseText
+        });
+        
+        // Show user-friendly error message
+        if (xhr.status === 400) {
+          alert('Invalid page number. Redirecting to first page.');
+          currentUrl.searchParams.set('page', '1');
+        } else if (xhr.status >= 500) {
+          alert('Server error occurred. Please try again.');
+        }
+        
+        // Fallback to regular page load
+        window.location.href = currentUrl.toString();
+      },
+      complete: function() {
+        $('#enlist-content').removeClass('loading');
+      }
+    });
+  }
+
+  // Helper function to get CSRF cookie
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+
+  function bindPaginationEvents() {
+    // Bind click events to pagination links
+    $(document).off('click', '.page-numbers a[data-page]');
+    $(document).on('click', '.page-numbers a[data-page]', function(e) {
+      e.preventDefault();
+      const pageNumber = $(this).data('page');
+      loadPage(pageNumber);
+    });
+    
+    // Bind keyboard events for accessibility
+    $(document).off('keydown', '.page-numbers a[data-page]');
+    $(document).on('keydown', '.page-numbers a[data-page]', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const pageNumber = $(this).data('page');
+        loadPage(pageNumber);
+      }
+    });
+  }
+
+  // Initialize pagination events when document is ready
+  $(document).ready(function() {
+    selectOnLoad();
+    
+    // Configuration: Enable AJAX pagination (set to false to disable)
+    const AJAX_PAGINATION_ENABLED = true;
+    
+    if (AJAX_PAGINATION_ENABLED) {
+      bindPaginationEvents();
+      
+      // Handle browser back/forward buttons
+      window.addEventListener('popstate', function(event) {
+        if (event.state && event.state.page) {
+          loadPage(event.state.page);
+        } else {
+          // Reload page if no state
+          window.location.reload();
+        }
+      });
+    }
+  });
+</script>
+
+{% endblock %}

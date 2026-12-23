@@ -1,0 +1,85 @@
+<div class="page-numbers" role="navigation" aria-label="Pagination Navigation">
+    {% if activities.has_previous %}
+        <a class="arrow-left" data-page="{{ activities.previous_page_number }}" aria-label="Go to previous page"></a>
+    {% else %}
+        <span class="arrow-left disabled" aria-hidden="true"></span>
+    {% endif %}
+
+    {% with total=activities.paginator.num_pages current=activities.number %}
+        {% if total <= 5 %}
+            {% for num in activities.paginator.page_range %}
+                {% if num == current %}
+                    <span class="num active" aria-current="page">{{ num }}</span>
+                {% else %}
+                    <a class="num" data-page="{{ num }}">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            {# Show first page #}
+            {% if current == 1 %}
+                <span class="num active" aria-current="page">1</span>
+            {% else %}
+                <a class="num" data-page="1">1</a>
+            {% endif %}
+
+            {# Determine mid window boundaries (start, end) procedurally #}
+            {% if current <= 3 %}
+                {% with start=2 end=4 %}
+                    {% if start > 2 %}<span class="num ellipsis" aria-hidden="true">..</span>{% endif %}
+                    {% for num in activities.paginator.page_range %}
+                        {% if num >= start and num <= end %}
+                            {% if num == current %}
+                                <span class="num active" aria-current="page">{{ num }}</span>
+                            {% else %}
+                                <a class="num" data-page="{{ num }}">{{ num }}</a>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                    {% if end < total|add:"-1" %}<span class="num ellipsis" aria-hidden="true">..</span>{% endif %}
+                {% endwith %}
+            {% elif current >= total|add:"-2" %}
+                {% with start=total|add:"-3" end=total|add:"-1" %}
+                    {% if start > 2 %}<span class="num ellipsis" aria-hidden="true">..</span>{% endif %}
+                    {% for num in activities.paginator.page_range %}
+                        {% if num >= start and num <= end %}
+                            {% if num == current %}
+                                <span class="num active" aria-current="page">{{ num }}</span>
+                            {% else %}
+                                <a class="num" data-page="{{ num }}">{{ num }}</a>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                    {% if end < total|add:"-1" %}<span class="num ellipsis" aria-hidden="true">..</span>{% endif %}
+                {% endwith %}
+            {% else %}
+                {% with start=current|add:"-1" end=current|add:"1" %}
+                    {% if start > 2 %}<span class="num ellipsis" aria-hidden="true">..</span>{% endif %}
+                    {% for num in activities.paginator.page_range %}
+                        {% if num >= start and num <= end %}
+                            {% if num == current %}
+                                <span class="num active" aria-current="page">{{ num }}</span>
+                            {% else %}
+                                <a class="num" data-page="{{ num }}">{{ num }}</a>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                    {% if end < total|add:"-1" %}<span class="num ellipsis" aria-hidden="true">..</span>{% endif %}
+                {% endwith %}
+            {% endif %}
+
+            {# Last page #}
+            {% if current == total %}
+                <span class="num active" aria-current="page">{{ total }}</span>
+            {% else %}
+                <a class="num" data-page="{{ total }}">{{ total }}</a>
+            {% endif %}
+        {% endif %}
+    {% endwith %}
+
+    {% if activities.has_next %}
+        <a class="arrow-right" data-page="{{ activities.next_page_number }}" aria-label="Go to next page"></a>
+    {% else %}
+        <span class="arrow-right disabled" aria-hidden="true"></span>
+    {% endif %}
+</div>
+<br/>

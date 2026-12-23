@@ -1,0 +1,200 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="icon" href="{% static 'logos/SVG/TALAB_2025_FAV_WT.svg' %}" />
+  <title>{% block title %}TALAB 2025{% endblock %}</title>
+
+    <!-- Search Engine -->
+    <meta name="description" content="In preparation for the tenth anniversary of Pope Francis' encyclical, Laudato Si', and following the two years since the Ateneo de Manila University committed to becoming a Laudato Si' University by the year 2030, this year's theme for Talakayang Alay sa Bayan (TALAB) is Walking with the Excluded." />
+  <meta name="image" content="{% static 'logos/SVG/TALAB_2025_FAV_WT.svg' %}" />
+
+    <!-- Schema.org for Google -->
+  <meta itemprop="name" content="TALAB 2025" />
+    <meta itemprop="description" content="In preparation for the tenth anniversary of Pope Francis' encyclical, Laudato Si', and following the two years since the Ateneo de Manila University committed to becoming a Laudato Si' University by the year 2030, this year's theme for Talakayang Alay sa Bayan (TALAB) is Walking with the Excluded." />
+  <meta itemprop="image" content="{% static 'logos/SVG/TALAB_2025_FAV_WT.svg' %}" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TALAB 2025" />
+    <meta name="twitter:description" content="In preparation for the tenth anniversary of Pope Francis' encyclical, Laudato Si', and following the two years since the Ateneo de Manila University committed to becoming a Laudato Si' University by the year 2030, this year's theme for Talakayang Alay sa Bayan (TALAB) is Walking with the Excluded." />
+    <meta name="twitter:site" content="@//TODO TWITTER CREATOR" />
+    <meta name="twitter:creator" content="@//TODO TWITTER CREATOR" />
+  <meta name="twitter:image" content="{% static 'logos/SVG/TALAB_2025_FAV_WT.svg' %}" />
+    <meta name="twitter:url" content="//TODO URL" />
+
+    <!-- Open Graph general (Facebook, Pinterest & Google+) -->
+  <meta property="og:title" content="TALAB 2025" />
+    <meta property="og:description" content="In preparation for the tenth anniversary of Pope Francis' encyclical, Laudato Si', and following the two years since the Ateneo de Manila University committed to becoming a Laudato Si' University by the year 2030, this year's theme for Talakayang Alay sa Bayan (TALAB) is Walking with the Excluded." />
+  <meta property="og:image" content="{% static 'logos/PNG/TALAB_2025_WB.png' %}" />
+    <meta property="og:url" content="https://admutalab.net" />
+  <meta property="og:site_name" content="TALAB 2025" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="fb:admins" content="//TODO FB CREATOR" />
+    <meta property="fb:pages" content="AteneoTALAB" />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Fira Sans (added) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="{% static 'css/global.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'css/buttons.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/colors.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/fonts.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'css/attendance-entry.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/class-card.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/decorative.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/more-info.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/page-numbers.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/speaker-card.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/filter-dropdown.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/filter-search.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/dev-card.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/table.css' %}" />
+    {% comment %}
+    <link rel="stylesheet" href="{% static 'css/checkbox.css' %}" />
+    {% endcomment %}
+    <link rel="stylesheet" href="{% static 'css/back-button.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/reminders-faqs.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'css/modals/attendance-filter.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/modals/schedule-filter.css' %}" />
+
+    {% block styles %}{% endblock %}
+
+    <script src="https://code.jquery.com/jquery-3.7.0.js" integrity="sha256-JlqSTELeR4TLqP0OG9dxM7yDPqX1ox/HfgiSLBj8+kM=" crossorigin="anonymous"></script>
+
+    <script src="{% static 'js/schedule-filter-modal.js' %}"></script>
+
+    {% block scripts %}{% endblock %}
+  </head>
+  <body style="background:linear-gradient(#1A003A, #4800A0);">
+    {% block header %}
+    <header class="nav-container">
+      <img src="{% static 'hamburger.svg' %}" class="hamburger" id="hamburger-open" onclick="toggleMobileNav(true)" />
+      <img src="{% static 'hamburger-close.svg' %}" class="hamburger hidden" id="hamburger-close" onclick="toggleMobileNav(false)" />
+  <img src="{% static 'logos/SVG/TALAB_2025_FAV_WT.svg' %}" alt="TALAB 2025 logo" class="header-logo" />
+      <nav class="desktop-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about-talab">About TALAB</a></li>
+          <li><a href="/faqs">FAQs</a></li>
+          {% if request.user.is_attendance_volunteer %}
+          <li><a href="/attendance">Check Attendance</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+      <nav class="desktop-nav">
+        <ul>
+          {% if request.user.is_authenticated %}
+          <li><a href="/enlist">Enlist for an Activity</a></li>
+          <li><a href="/enlistment">Enlistment Summary</a></li>
+          <li><a href="/logout">Log Out</a></li>
+          {% else %}
+          <li><a href="/activities">Schedule & Activities</a></li>
+          <li><a href="/batching">Batch Number</a></li>
+          <li><a href="/google-login">Log In</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+      <nav class="mobile-nav hidden" id="mobileNav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about-talab">About TALAB</a></li>
+          <li><a href="/faqs">FAQs</a></li>
+          {% if request.user.attendancecollector_set.exists %}
+          <li><a href="/attendance">Check Attendance</a></li>
+          {% endif %}
+          {% if request.user.is_authenticated %}
+          <li><a href="/enlist">Enlist for an Activity</a></li>
+          <li><a href="/enlistment">Enlistment Summary</a></li>
+          <li><a href="/logout">Log Out</a></li>
+          {% else %}
+          <li><a href="/activities">Schedule & Activities</a></li>
+          <li><a href="/batching">Batch Number</a></li>
+          <li><a href="/google-login">Log In</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    </header>
+    {% endblock %}
+
+    <main>{% block content %}{% endblock %}</main>
+    <script src="{% static 'js/hide.js' %}"></script>
+
+    {% block footer %}
+    <footer>
+    <div class="upper">
+  <img src="{% static 'logos/SVG/TALAB_2026_LOGO_WHITE.svg' %}" alt="TALAB 2026 logo" class="footer-logo" />
+        <div class="upper-links">
+          <nav>
+            <ul>
+              <li><a href="/" class="link white">Home</a></li>
+              <li><a href="/about-talab" class="link white">About TALAB</a></li>
+              <!--<li><a href="/theme" class="link white">Theme</a></li>-->
+            </ul>
+          </nav>
+
+          <nav>
+            <ul>
+              <li><a href="/activities" class="link white">Schedule & Activities</a></li>
+              <li><a href="/batching" class="link white">My Batch Number</a></li>
+            </ul>
+          </nav>
+
+          <nav>
+            <ul>
+              <li><a href="https://www.facebook.com/AteneoTALAB" class="link white">TALAB Facebook</a></li>
+              <li><a href="/meet-the-team" class="link white">Meet the Team</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="lower">
+        <p>
+          Powered by
+          <img src="{% static 'logos/CompSAt/compsat-whitelogo-1.png' %}" alt="CompSAt" style="height:30px; vertical-align:middle; margin:0 8px;" />
+        </p>
+      </div>
+    </footer>
+    {% endblock %}
+    <script src="{% static 'js/global.js' %}"></script>
+    <script>
+      function toggleMobileNav(isOpen) {
+        const mobileNav = document.getElementById('mobileNav');
+        const openIcon = document.getElementById('hamburger-open');
+        const closeIcon = document.getElementById('hamburger-close');
+        
+        if (isOpen) {
+          mobileNav.classList.remove('hidden');
+          openIcon.classList.add('hidden');
+          closeIcon.classList.remove('hidden');
+        } else {
+          mobileNav.classList.add('hidden');
+          openIcon.classList.remove('hidden');
+          closeIcon.classList.add('hidden');
+        }
+      }
+    </script>
+  </body>
+</html>

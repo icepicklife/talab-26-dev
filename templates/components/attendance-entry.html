@@ -1,0 +1,16 @@
+<div class="attendance-entry">
+    <input type="checkbox" id="{{ attendee.id }}" name="{{ activity.slug }}" value={{ attendee.id }} class="attendee_checkbox" 
+    {% if attendee.time_attended is not None %} checked {% endif %}/>
+    <label for="attendance-entry-{{ attendee.student.id_number }}">
+        <p class="name">{{ attendee.student.full_name_surname }}</p>
+        <p class="info">{{ attendee.student.id_number }}, {{ attendee.student.course }}</p>
+    </label>
+    <p class="status {% if attendee.time_enlisted is None %} walk-in {% else %} enlisted {% endif %}">
+        {% if attendee.time_enlisted is None %}
+            Walk In
+        {% else %}
+            Enlisted
+        {% endif %}
+    </p>
+    <!-- <input type="checkbox" name="attendance-entry-{{ attendee.id_number }}" id="attendance-entry-{{ attendee.id_number }}"> -->
+</div>

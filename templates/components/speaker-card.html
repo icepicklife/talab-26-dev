@@ -1,0 +1,15 @@
+{% if mode == "attendance" %}
+<p>{{ speaker.speaker.name.strip }}</p>
+{% else %}
+<div class="speaker-card {{ size }}">
+  <!-- <div class="icon"></div> -->
+  <div class="details">
+    <p class="name">{{ speaker.speaker.name }}</p>
+    <p class="info">
+      {% if speaker.speaker.position %}
+      {{ speaker.speaker.position }}
+      {% endif %}
+    </p>
+  </div>
+</div>
+{% endif %}

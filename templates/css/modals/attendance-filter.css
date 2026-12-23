@@ -1,0 +1,30 @@
+.attendance-filter-modal {
+    padding: 16px;
+    border: 1px solid var(--black);
+    background-color: var(--white);
+    max-width: 600px;
+}
+
+.attendance-filter-modal .sort-group {
+    height: 40px;
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    column-gap: 8px;
+    align-items: center;
+}
+
+.attendance-filter-modal .sort-group .label {
+    font-size: var(--default-font-size);
+    color: var(--red);
+    font-weight: 600;
+    width: 92px;
+    text-transform: uppercase;
+}
+
+.attendance-filter-modal .sort-group .button-group {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    column-gap: 8px;
+}

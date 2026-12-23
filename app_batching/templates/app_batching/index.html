@@ -1,0 +1,308 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Batch Number | {{ block.super }}{% endblock %}
+
+{% block styles %}
+<style>
+#hero {
+    padding: 120px00px 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+#hero h1 {
+    text-align: center;
+    color: var(--green);
+    font-size: var(--big-header-font-size);
+    line-height: var(--big-header-line-height);
+    letter-spacing: var(--big-header-letter-spacing);
+    margin: 0 0 80px;
+    font-weight: 400;
+}
+
+#hero h1 span {
+    color: var(--orange);
+}
+
+#hero form .content-group {
+    display: flex;
+    flex-flow: row wrap;
+    row-gap: 24px;
+    align-items: center;
+    justify-content: center;
+    column-gap: 24px;
+}
+
+#hero form .content-group input[type="number"] {
+    padding: 16px 24px;
+    text-align: center;
+    border: none;
+    border-bottom: 1px solid var(--orange);
+    background-color: transparent;
+    width: 232px;
+}
+
+#hero form .content-group input[type="number"]::placeholder {
+    color: var(--cool-gray-400);
+    opacity: 1;
+}
+
+#hero form .content-group input[type="number"]::-webkit-outer-spin-button,
+#hero form .content-group input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#hero form input[type="submit"] {
+    border-width: 1rem;
+}
+
+#hero form .error-group {
+    text-align: center;
+    margin: 16px 0 0;
+}
+
+#hero form .error-group p {
+    font-weight: 500;
+    color: var(--red-500);
+}
+
+#hero .desc {
+    text-align: center;
+    font-weight: 500;
+    margin: 64px 0 32px;
+}
+
+#hero .desc a {
+    font-weight: 600;
+}
+
+#hero .tables-container {
+    display: flex;
+    flex-direction: row;
+    column-gap: 40px;
+    padding: 0 20px;
+    justify-content: center;
+    margin: auto;
+}
+
+#hero .tables-container table {
+    box-shadow: none;
+}
+
+#hero .tables-container th {
+    background-color: #826422;
+    color: white;
+    
+}
+
+#hero .tables-container th,
+#hero .tables-container td {
+    text-align: center;
+    border: 1px solid black;
+}
+
+@media screen and (max-width: 1200px) {
+    #hero {
+        padding: 120px 160px 20px;
+    }
+}
+
+@media screen and (max-width: 992px) {
+    #hero {
+        padding: 120px 100px 20px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #hero {
+        padding: 120px 40px 20px;
+    }
+
+    #hero h1 {
+        margin-bottom: 32px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    #hero {
+        padding: 100px 20px 20px;
+    }
+
+    #hero .tables-container {
+        flex-direction: column;
+        row-gap: 40px;
+    }
+
+    #hero .tables-container .batch-num {
+        max-width: 257px;
+        margin: auto;
+    }
+}
+
+:root {
+    --orange: #dd702d;
+    --green: #8cb33d;
+    --teal: #056c63;
+}
+
+@font-face {
+    font-family: 'RL Aqva Black';
+    src: url('/static/fonts/RL Aqva Black.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+#faq-section {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 124px 100px 124px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+#faq-section h1 {
+    font-size: calc(var(--header-font-size) * 2.4);
+    font-family: 'RL Aqva Black', sans-serif;
+    letter-spacing: var(--header-letter-spacing);
+    margin-left: -96px;
+    text-align: left;
+    font-style: normal;
+    margin-top: 4rem;
+}
+
+.green-text {
+    color: var(--green);
+}
+
+.orange-text {
+    color: var(--orange);
+}
+
+.teal-text {
+    color: var(--teal);
+}
+
+#faq-section .previoustalab {
+    font-size: var(--title-font-size);
+    letter-spacing: var(--title-letter-spacing);
+    font-weight: 400;
+    margin-top: 60px;
+    text-align: left;
+}
+
+#faq-section .faq-desc {
+    font-family: 'Fira Sans', sans-serif;
+    line-height: 150%;
+    text-align: left;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    #faq-section {
+        padding-inline: 48px;
+    }
+    
+    #faq-section h1 {
+        font-size: calc(var(--header-font-size) * 1.2);
+        text-align: center;
+        margin-left: 0;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="hero">
+    <h1><span>Batch</span> Number</h1>
+
+    <form action="{% url 'batching' %}" method="POST">
+        {% csrf_token %}
+        <div class="content-group">
+            <input name="student-id" type="number" value="{{ id_number }}" placeholder="Input your ID Number Here" required>
+            <input type="submit" value="Check Batch Number" class="button m filled green enabled" style="border-radius: 1rem;">
+        </div>
+        <div class="error-group">
+            {% for error in errors %}
+                <p>{{ error }}.</p>
+            {% endfor %}
+        </div>
+    </form>
+
+    <p class="desc">Your enlistment schedule will show up below. <a href="/login" class="link teal">Log in</a> to see the enlistment page!</p>
+
+    <div class="tables-container">
+        <table class="batch-num">
+            <thead>
+                <tr>
+                    <th>Your Batch Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{% if batch %}{{ batch.batch_number }}{% else %}-{% endif %}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="schedule">
+            <thead>
+                <tr>
+                    <th>Your Schedule</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{% if schedule %}{{ schedule }}{% else %}-{% endif %}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="faq-section">
+    <h1>
+        <span class="orange-text">Frequently</span><br />
+        <span class="green-text">Asked Questions</span>
+    </h1>
+
+    <div class="faq-container">
+        <h2 class="previoustalab teal-text">What will happen in TALAB 2025?</h2>
+        <p class="faq-desc">TALAB activities will be held from October 13 to 31, 2025. On TALAB Day, October 14, 2025 (Tuesday) all regular undergraduate classes will be replaced by TALAB activities.</p>
+
+        <h2 class="previoustalab teal-text">How can I satisfy the participation requirement?</h2>
+        <p class="faq-desc">
+            You may choose ONE of the following options:
+            <ul style="padding-left: 0; list-style-position: inside;">
+                <li>Join AND attend ONE (1) trip</li>
+                <li>Join AND attend TWO (2) on-campus activities (each lasting 2 hours)</li>
+                <li>Join AND attend ONE (1) on-campus activity (lasting 4 hours)</li>
+                <li>Participate in organizing TALAB 2025</li>
+            </ul>
+        </p>
+
+        <h2 class="previoustalab teal-text">Can I combine activities to reach 4 hours?</h2>
+        <p class="faq-desc">If you enlist for a 2-hour activity, you can no longer take a 4-hour option. Only other 2-hour options will remain available.</p>
+
+        <h2 class="previoustalab teal-text">Do I need clearance for off-campus activities?</h2>
+        <p class="faq-desc">Yes. You must secure an OHS clearance, submit a declaration and undertaking signed by parents/guardian, make an online payment, if applicable (instructions will be sent by email).</p>
+
+        <h2 class="previoustalab teal-text">Will I be excused from my class when I attend a TALAB activity?</h2>
+        <p class="faq-desc">On October 14, 2025, ALL undergraduate classes will be replaced by TALAB activities.<br /><br />However, on other dates, regular classes proceed as scheduled.<br /><br />Thus, if a TALAB activity after October 14 conflicts with your class, it will not be excused and will count as a cut.</p>
+
+        <h2 class="previoustalab teal-text">Do all subjects give incentives for completing TALAB?</h2>
+        <p class="faq-desc">No. Incentives depend on the discretion of your instructors. Not all subjects offer them.</p>
+
+        <h2 class="previoustalab teal-text">Is TALAB required?</h2>
+        <p class="faq-desc">Yes. All undergraduate students must complete 4 hours of TALAB activities. Failure to do so may result in a cut in certain classes or ineligibility for incentives from instructors.</p>
+
+        <h2 class="previoustalab teal-text">Are seniors and superseniors required to attend TALAB activities?</h2>
+        <p class="faq-desc">If they do not have prior academic commitments (e.g., practicum), they are expected to attend.</p>
+
+        <h2 class="previoustalab teal-text">Are walk-ins allowed?</h2>
+        <p class="faq-desc">Walk-ins (where allowed) will also count toward completion. However, it is not guaranteed that all events will allow walk-ins.</p>
+    </div>
+</div>
+
+{% endblock %}

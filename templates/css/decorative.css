@@ -1,0 +1,162 @@
+.circle-group-circles {
+    display: flex;
+    flex-wrap: nowrap;
+    column-gap: var(--circle-group-gap);
+    row-gap: var(--circle-group-gap);
+    position: absolute;
+}
+
+.circle-group :nth-child(1) {
+    border-radius: var(--circle-group-diameter);
+}
+
+.circle-group :nth-child(2) {
+    border-radius: 50%;
+    width: var(--deco-circles-diameter);
+    height: var(--circle-group-diameter);
+}
+
+.circle-group :nth-child(3) {
+    border-radius: 50%;
+    width: var(--circle-group-diameter);
+    height: var(--circle-group-diameter);
+}
+
+.circle-group.up {
+    flex-direction: column-reverse;
+}
+
+.circle-group.down {
+    flex-direction: column;
+}
+
+.circle-group.right {
+    flex-direction: row;
+}
+
+.circle-group.left {
+    flex-direction: row-reverse;
+}
+
+.circle-group.up :nth-child(1),
+.circle-group.down :nth-child(1) {
+    width: var(--circle-group-diameter);
+    height: var(--circle-group-longest);
+}
+
+.circle-group.left :nth-child(1),
+.circle-group.right :nth-child(1) {
+    width: var(--circle-group-longest);
+    height: var(--circle-group-diameter);
+}
+
+.circle-group.m {
+    --circle-group-diameter: 40px;
+}
+
+.circle-group.l {
+    --circle-group-diameter: 60px;
+}
+
+.circle-group.xl {
+    --circle-group-diameter: 400px;
+}
+
+.circle-group img {
+    width: var(--circle-group-diameter);
+    height: var(--circle-group-diameter); 
+    object-fit: cover;
+}
+
+.shape {
+    position: absolute; 
+    left: 0;
+    top: 50%; 
+    transform: translateX(-35%); 
+    width: 200%; 
+    height: auto;
+}
+
+/* old group */
+.deco-circles {
+    display: flex;
+    flex-wrap: nowrap;
+    column-gap: var(--deco-circles-gap);
+    row-gap: var(--deco-circles-gap);
+    position: absolute;
+}
+
+.deco-circles :nth-child(1) {
+    background-color: var(--red);
+    border-radius: var(--deco-circles-diameter);
+}
+
+.deco-circles :nth-child(2) {
+    background-color: var(--blue);
+    border-radius: 50%;
+    width: var(--deco-circles-diameter);
+    height: var(--deco-circles-diameter);
+}
+
+.deco-circles :nth-child(3) {
+    background-color: var(--orange);
+    border-radius: 50%;
+    width: var(--deco-circles-diameter);
+    height: var(--deco-circles-diameter);
+}
+
+.deco-circles.up {
+    flex-direction: column-reverse;
+}
+
+.deco-circles.down {
+    flex-direction: column;
+}
+
+.deco-circles.right {
+    flex-direction: row;
+}
+
+.deco-circles.left {
+    flex-direction: row-reverse;
+}
+
+.deco-circles.up :nth-child(1),
+.deco-circles.down :nth-child(1) {
+    width: var(--deco-circles-diameter);
+    height: var(--deco-circles-longest);
+}
+
+.deco-circles.left :nth-child(1),
+.deco-circles.right :nth-child(1) {
+    width: var(--deco-circles-longest);
+    height: var(--deco-circles-diameter);
+}
+
+.deco-circles.m {
+    --deco-circles-gap: 16px;
+    --deco-circles-longest: 140px;
+    --deco-circles-diameter: 40px;
+}
+
+.deco-circles.l {
+    --deco-circles-gap: 24px;
+    --deco-circles-longest: 200px;
+    --deco-circles-diameter: 60px;
+}
+
+.deco-circles.xl {
+    --deco-circles-gap: 36px;
+    --deco-circles-longest: 308px;
+    --deco-circles-diameter: 90px;
+}
+
+.deco-single-circle {
+    width: 295px;
+    height: 295px;
+    
+    background-color: var(--cream);
+    border-radius: 50%;
+
+    position: absolute;
+}

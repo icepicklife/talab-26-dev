@@ -1,0 +1,17 @@
+<div class="filter-dropdown">
+    <div class="select">
+        <input type="text" id="input" placeholder="Activity Type" readonly onclick="toggleDropdown()">
+    </div>
+    <div class="option-container">
+        <div class="option" onclick="selectOption('All Activity Types')" 
+            {% if request.GET.activity_type == activity_type %} class="selected" {% endif %}>
+                <label>All Activity Types</label>
+        </div>
+        {% for activity_type in activity_types %}
+            <div class="option" onclick="selectOption('{{ activity_type }}')" 
+            {% if request.GET.activity_type == activity_type %} class="selected" {% endif %}>
+                <label>{{ activity_type }}</label>
+            </div>
+        {% endfor %}
+    </div>
+</div>

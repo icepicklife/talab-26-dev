@@ -1,0 +1,12 @@
+{% load static %}
+<div class="filter-search">
+    <div class="search">
+        <!-- <img src="{% static 'icons/search.svg' %}" alt="search" /> -->
+
+          <input name="q" class="search-bar" placeholder="Search the activity here" value="{{search_query}}"/>
+          <button class="button outlined s teal enabled" style="border: none; padding: 5px 5px 0 5px;" onclick="searchClasses()">
+            <img src="{% static 'icons/search.svg' %}" alt="search" />
+          </button>        
+        <!-- <img src="{% static 'icons/filter-lines.svg' %}" alt="filter" /> -->
+    </div>
+</div>

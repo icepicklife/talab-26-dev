@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile | {{ block.super }}{% endblock %}
+
+{% block styles %}
+<style>
+#hero {
+    padding: 120px 240px 100px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+#hero .deco-single-circle {
+    left: -120px;
+    top: 100px;
+}
+
+#hero .text-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+    margin: 0 0 100px;
+
+    align-items: center;
+}
+
+#hero .text-container .col-1 h1 {
+    font-size: var(--big-header-font-size);
+    line-height: var(--big-header-line-height);
+}
+
+#hero .text-container .col-1 h1 span:nth-of-type(1) {
+    color: var(--blue);
+}
+
+#hero .text-container .col-1 h1 span:nth-of-type(2) {
+    color: var(--red);
+}
+
+#hero .text-container .col-1 h1 span:nth-of-type(3) {
+    color: transparent;
+    -webkit-text-stroke: var(--big-header-text-stroke-width) var(--red);
+}
+
+#hero .text-container .col-2 .desc {
+    margin: 0 0 32px;
+}
+
+#hero .tables-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    column-gap: 40px;
+    padding: 0 20px;
+}
+
+#hero .tables-container th,
+#hero .tables-container td {
+    text-align: center;
+}
+
+#enlisted-container {
+    position: relative;
+    overflow-x: hidden;
+    padding: 20px 192px 124px;
+}
+
+#enlisted-container .heading {
+    font-size: var(--header-font-size);
+    letter-spacing: var(--header-letter-spacing);
+    color: var(--blue);
+
+    margin: 0 0 56px;
+}
+
+#enlisted-container .deco-circles {
+    right: 0;
+    top: 0;
+}
+
+#enlisted-container .deco-single-circle {
+    bottom: 200px;
+    right: -64px;
+}
+
+#enlisted-container .classes-container {
+    display: grid;
+    width: fit-content;
+    margin: 0 auto 32px;
+    grid-template-columns: 1fr 1fr 1fr;
+    row-gap: 24px;
+    column-gap: 24px;
+}
+
+#enlistment-status {
+    text-align: center;
+}
+
+#enlisted-container > .button {
+    margin: 0 auto;
+    display: block;
+}
+
+#enlistment-status {
+  width: 1056px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 2rem;
+  gap: 1.5rem;
+}
+
+#enlistment-status .message {
+  border: 2px solid;
+  width: fit-content;
+  padding: 2rem;
+  box-shadow: 4px 4px 0px 0px var(--blue);
+}
+
+#enlistment-status .enlistment-incomplete .enlistment-status-text {
+  color: var(--red);
+  font-size: var(--title-font-size);
+  font-weight: 600;
+}
+
+#enlistment-status .enlistment-complete .enlistment-status-text {
+  color: #1FB938;
+  font-size: var(--title-font-size);
+  font-weight: 600;
+}
+
+#enlistment-status .enlistment-over .enlistment-status-text {
+  color: var(--orange-400);
+  font-size: var(--title-font-size);
+  font-weight: 600;
+}
+
+#enlistment-status .enlistment-info {
+  text-align: left;
+}
+
+#enlistment-status .enlistment-info p {
+  font-weight: 500;
+  font-size: var(--subtitle-font-size);
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="hero">
+    <div class="deco-single-circle"></div>
+
+    <div class="text-container">
+        <div class="col-1">
+            <h1>
+              <span style="font-family:'RL Aqva Black','Work Sans',sans-serif; font-style:normal; color:#8CB33D;">Hi, <span style="color:#DD702D; font-family:'RL Aqva Black','Work Sans',sans-serif; font-style:normal;">{{ student.given_name }}</span></span><br />
+              <span style="font-family:'RL Aqva Black','Work Sans',sans-serif; font-style:normal; color:#8CB33D;">Welcome</span><br/>
+              <span style="font-family:'RL Aqva Black','Work Sans',sans-serif; font-style:normal; color:#8CB33D;">to <span style="color:#DD702D; font-family:'RL Aqva Black','Work Sans',sans-serif; font-style:normal;">TALAB!</span></span>
+            </h1>
+        </div>
+        <div class="col-2">
+            <p class="desc">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
+            </p>
+            <a href="/enlist" class="button-anchor">
+                <button class="button m filled black enabled">Enlist in a Class</button>
+            </a>
+        </div>
+    </div>
+
+    <div class="tables-container">
+        <table class="batch-num">
+            <thead>
+                <tr>
+                    <th>Your Batch Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{% if batch %}{{ batch.batch_number }}{% else %}-{% endif %}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="schedule">
+            <thead>
+                <tr>
+                    <th>Your Schedule</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{% if batch.start_date and batch.end_date %}{{ batch.start_date }} - {{ batch.end_date }}{% else %}-{% endif %}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="enlistment-status">
+    {% if credited_hours.seconds < 14400 %}
+    <div class="enlistment-info enlistment-incomplete">
+      <p class="enlistment-status-text">Incomplete Enlistment</p>
+      <p>You haven't met the necessary TALAB hours.</p>
+      <p style="color: var(--red)">Please enroll in additional activities.</p>
+    </div>
+    {% elif credited_hours.seconds == 14400 %}
+    <div class="enlistment-info enlistment-complete">
+      <p class="enlistment-status-text">Complete Enlistment</p>
+      <p>You have reached the maximum activity enrollment limit.</p>
+    </div>
+    {% elif credited_hours.seconds > 14400 %}
+    <div class="enlistment-info enlistment-over">
+      <p class="enlistment-status-text">Over-enlisted</p>
+      <p>You have exceeded the maximum enrollment limit for activities.</p>
+    </div>
+    {% endif %}
+    
+    <div class="notice">
+    {% if messages %}
+      {% for msg in messages %}
+        <p class="message {{msg.tags}}">{{msg}}</p>
+      {% endfor %}
+    {% endif %}
+    </div>
+</div>
+<div id="enlisted-container">
+    <h2 class="heading">Your Enlisted Activities</h2>
+
+    <div class="deco-circles left l">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <div class="deco-single-circle"></div>
+
+    <div class="classes-container">
+        {% for class in classes %}
+            {% include 'components/class-card.html' with class=class.class_entry footer_redirect='' footer_mode='enlisted' %}
+        {% endfor %}
+    </div>
+
+    <a href="/enlist" class="button-anchor">
+        <button class="button m filled black enabled">Enlist in More Activities</button>
+    </a>
+</div>
+{% endblock %}

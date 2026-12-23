@@ -1,0 +1,38 @@
+.dev-card .card{
+    width: 264px;
+    border: 1px solid var(--blue);
+    background-color: var(--white);
+    transition: all 0.2s ease-in-out;
+}
+
+.dev-card .bio {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid var(--blue);
+    gap: 8px;
+}
+
+.dev-card .card > * {
+    padding: 16px;
+}
+
+.dev-card .card:hover {
+    box-shadow: 4px 4px 0px 0px var(--blue);
+}
+
+.dev-card .dev-img {
+    border-radius: 50%;
+}
+.dev-card .roles {
+    display: flex;
+    gap: 8px;
+}
+
+.dev-card .role {
+    background-color: var(--orange-50);
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 8px;
+}

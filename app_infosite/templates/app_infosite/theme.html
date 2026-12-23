@@ -1,0 +1,109 @@
+{% extends 'base.html' %} {% block title %}TALAB Theme | {{ block.super }}{% endblock %} {% block styles %}
+<style>
+  #main {
+    position: relative;
+    padding: 124px 375px 160px;
+    overflow-x: hidden;
+  }
+
+  #main .deco-circles {
+    left: -64px;
+    top: 340px;
+  }
+
+  #main .deco-single-circle {
+    right: -30px;
+    top: 250px;
+  }
+
+  #main h1 {
+    font-size: var(--big-header-font-size);
+    letter-spacing: var(--big-header-letter-spacing);
+    color: var(--blue);
+    margin: 0 -128px 44px;
+  }
+
+  #main h1 .stroke {
+    text-shadow: 1px 1px 0 var(--blue), -1px -1px 0 var(--blue), 1px -1px 0 var(--blue), -1px 1px 0 var(--blue), 1px 1px 0 var(--blue);
+    color: var(--white);
+  }
+
+  #main p {
+    margin-bottom: 16px;
+    line-height: 150%;
+  }
+
+  #main p:last-of-type {
+    margin-bottom: 32px;
+    line-height: 150%;
+  }
+
+  #main button {
+    display: block;
+    margin: 0 0 24px;
+  }
+
+@media screen and (max-width: 1200px) {
+  #main {
+    padding: 124px 200px 140px;
+  }
+
+  #main .deco-circles {
+    top: 48px;
+  }
+
+  #main .deco-single-circle {
+    display: none;
+  }
+
+  #main h1 {
+    margin-left: 0;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  #main {
+    padding: 124px 100px 120px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  #main {
+    padding: 124px 40px 100px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  #main {
+    padding: 124px 20px 80px;
+  }
+}
+</style>
+{% endblock %} {% block content %}
+<div id="main">
+  <div class="deco-circles right l">
+    <div class=""></div>
+    <div class=""></div>
+    <div class=""></div>
+  </div>
+
+  <div class="deco-single-circle"></div>
+
+  <h1>TALAB <span class="stroke">Theme</span></h1>
+  <p>
+    This year, our theme is Renewing our Commitment: Persons for Others @ 50. We seek to understand what it means to be a person for others today and assess how we can deepen our commitment to form
+    persons for others.
+  </p>
+
+  <a href="{{ enlist_redirect }}" class="button-anchor">
+    <button class="button m filled blue enabled">Enlist in a TALAB Class</button>
+  </a>
+  <a href="/activities" class="button-anchor">
+    <button class="button m outlined orange enabled">View TALAB Schedules</button>
+  </a>
+  <a href="/batching" class="button-anchor">
+    <button class="button m outlined orange enabled">Check My Batch Number</button>
+  </a>
+</div>
+
+{% include 'more-info.html' %} {% endblock %}

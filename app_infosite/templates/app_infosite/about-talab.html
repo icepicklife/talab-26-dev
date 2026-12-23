@@ -1,0 +1,179 @@
+{% extends 'base.html' %} {% load static %} {% block title %}About TALAB | {{ block.super }}{% endblock %} {% block styles %}
+<style>
+  :root {
+    --orange: #dd702d;
+    --teal: #73cbe1;
+    --green: #8cb33d;
+  }
+
+  @font-face {
+    font-family: 'RL Aqva Black';
+    src: url('/static/fonts/RL Aqva Black.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  #hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 64px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  #hero h1 {
+    font-size: calc(var(--header-font-size) * 2.4);
+    font-family: 'RL Aqva Black', sans-serif;
+    font-style: normal;
+    letter-spacing: var(--header-letter-spacing);
+    margin-left: -2rem;
+    text-align: left;
+  }
+
+  .green-text {
+    color: var(--green);
+  }
+
+  .orange-text {
+    color: var(--orange);
+  }
+
+  #hero .previoustalab {
+    font-size: var(--header-font-size);
+    letter-spacing: var(--header-letter-spacing);
+    font-weight: 400;
+    margin-top: 4rem;
+    margin-left: -2rem;
+    text-align: left;
+  }
+
+  #hero .desc {
+    font-family: 'Fira Sans', sans-serif;
+    margin: 40px 0 32px;
+    line-height: 150%;
+  }
+
+  #details {
+    position: relative;
+  }
+  
+  #developers {
+    background: linear-gradient(to bottom, #773C18,#DD702D);
+    padding: 80px 20px;
+    color: white;
+  }
+
+  #developers .dev-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  #developers .dev-logo-col {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex: 1 1 300px;
+    justify-content: center;
+  }
+  
+  #developers .dev-logo-col img {
+    height: 80px;
+  }
+
+  #developers .dev-info-col {
+    flex: 1.5 1 300px;
+  }
+  
+  #developers .dev-info-col h2 {
+    font-family: 'RL Aqva Black', sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    color: white;
+  }
+  
+  #developers .dev-info-col p {
+    line-height: 1.6;
+    margin-bottom: 24px;
+    color: white;
+  }
+
+  #developers .dev-button {
+    background-color: var(--green);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+  }
+  
+  #developers .dev-button:hover {
+    background-color: #7aa331;
+  }
+
+  @media (max-width: 568px) {
+    #developers .dev-logo-col img {
+      height: 3.5rem;
+    }
+
+    #developers .dev-info-col h2 {
+      font-size: 1.875rem;
+    }
+
+    #developers .dev-info-col p {
+      font-size: 0.75rem;
+    }
+  }
+
+</style>
+{% endblock %} {% block content %}
+
+<div id="hero">
+  <h1>
+    <span class="green-text" style="margin-right: 1.5rem;">About</span> <span class="orange-text">TALAB</span>
+  </h1>
+  <p class="desc">
+    In preparation for the tenth anniversary of Pope Francis’ encyclical Laudato Si’, and in line with Ateneo de Manila University’s continuing journey as a Laudato Si’ University by 2030, this year’s theme for Talakayang Alay sa Bayan (TALAB) is <b>Walking with the Excluded</b>. As one of the Jesuit Universal Apostolic Preferences, this theme calls us not only to hear the voices of those who are marginalized but to journey with them in solidarity, embodying the Ignatian mission of being persons not only for others but with others.
+    <br><br>
+    The excluded are not only those who are materially poor or deprived of basic needs but also those who experience discrimination, consciously or unconsciously, and are prevented from fully participating in society. They include those who find themselves powerless in shaping decisions that deeply affect their lives. To walk with the excluded is to affirm their dignity, to stand with them in their struggles, and to help create spaces where all can flourish.
+    <br><br>
+    This year’s TALAB becomes even more meaningful as we celebrate the fiftieth anniversary of the Office for Social Concern and Involvement (OSCI) and the Tulong Dunong Program, two pillars of Ateneo de Manila’s commitment to community engagement. Through talks, workshops, trips, film showings, and performances, we are invited to reflect on exclusion in its many forms and to discover concrete ways of accompanying the excluded, whether within our homes, our communities, our university, our nation, or the larger world.
+  </p>
+  <h2 class="previoustalab">
+    <span class="green-text" style="margin-right:.75rem;">Previous</span> <span class="orange-text">TALABs</span>
+  </h2>
+  <p class="desc">
+    <b>Integral Ecology: Caring for Our Common Home ('24-'25)</b>: Marking Laudato Si’s 10th anniversary, this TALAB urged the Ateneo community to embrace sustainability and recognize the interconnectedness of all life.
+    <br><br>
+    <b>Renewing our Commitment: Persons for Others @ 50 ('23-'24)</b>: TALAB 2023 called on us to understand what it means to be a person for others today and assess how we can deepen this commitment.
+    <br><br>
+    <b>Amplifying Hope, Voting for Change ('21-'22)</b>: Focusing on the approaching National Elections last 2022, this TALAB specified its approach on electoral advocacies and democracy.
+    <br><br>
+    <b>2021 and Beyond: The Road Ahead ('20-'21)</b>: Confronting the disruptions faced amidst an uncertain future, this TALAB remembered events that caused disruptions themselves.
+    <br><br>
+    <b>Ateneo @ 160: Agenda for Hope ('19-'20)</b>: Highlighting spaces of hope in the midst of significant global and national challenges, this TALAB provided hopeful avenues for the youth.
+  </p>
+</div>
+
+<div id="developers">
+  <div class="dev-container">
+    <div class="dev-logo-col">
+      <img src="{% static 'logos/CompSAt/compsat-whitelogo-1.png' %}" alt="Computer Society of the Ateneo Logo">
+    </div>
+    <div class="dev-info-col">
+      <h2>About the Developers</h2>
+      <p>
+        Stemming from our experience in 2018 and 2019, the Computer Society of the Ateneo (CompSAt) is honored to resume our partnership with TALAB. CompSAt continues to pursue opportunities to share our skills with the Ateneo community in developing software that caters to its needs. We thank the OAVP-SDECE for enabling us to continue to be of service.
+      </p>
+      <a href="/meet-the-team" class="dev-button">Learn More</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

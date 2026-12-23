@@ -1,0 +1,58 @@
+{% load cache %}
+{% if footer_mode == "attendance" %}
+<a class="class-card {{ activity.activity_type|slugify }}" href="{% url 'attendance-detail' slug=activity.slug %}">
+{% else %}
+<a class="class-card {{ activity.activity_type|slugify }}" href="{% url 'enlistment-detail' slug=activity.slug %}">
+{% endif %}
+  <div class="class-type {{ activity.activity_type|slugify }}">
+    <p>{{ activity.activity_type }}</p>
+  </div>
+
+  <div class="class-info">
+    {% if role %}
+    <div class="enlisted-tag">
+    <p>{{ role }}</p>
+    </div>
+    {% elif is_attended %}
+    <div class="enlisted-tag">
+      <p>Attended</p>
+    </div>
+    {% elif is_enlisted %}
+    <div class="enlisted-tag">
+      <p>Enlisted</p>
+    </div>
+    {% endif %}
+    <div class="datetime-container">
+      <p class="date">{{ activity.date|date:"M d" }}</p>
+      {# Now correctly named: time pill #}
+      <p class="time">{{ activity.start_time|time:"h:i A" }} - {{ activity.end_time|time:"h:i A" }}</p>
+    </div>
+    <h2 class="title">{{ activity.title }}</h2>
+  </div>
+
+  <div class="class-details">
+  <div class="class-info-container">
+    <p class="language">{{ activity.language }}</p>
+    <p class="venue">{{ activity.venue }}</p>
+  <p class="price">Price: {% if activity.price > 0%}PHP {{ activity.price|floatformat:2 }} {%else%}Free{% endif %}</p>
+    <p class="slug">{{ activity.slug }}</p>
+    </div>
+    <div class="speakers">
+      {% if footer_mode == "attendance" %}
+        <p class="speakers-heading">Speakers</p>
+        <div class="attendance-speaker-card">
+      {% endif %}
+      {% for speaker in activity.speakers.all %} 
+        {% include 'components/speaker-card.html' with size='s' mode=footer_mode %} 
+      {% endfor %}
+      {% if footer_mode == "attendance" %}
+        </div>
+      {% endif %}
+    </div>
+    <div class="footer">
+      <button class="button s filled orange enabled">
+        VIEW DETAILS
+      </button>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,69 @@
+:root {
+  --orange: #dd702d;
+  --green: #8cb33d;
+  --teal: #056c63;
+}
+
+@font-face {
+  font-family: 'RL Aqva Black';
+  src: url('/static/fonts/RL Aqva Black.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+#hero {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 100px 124px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+#hero h1 {
+  font-size: calc(var(--header-font-size) * 2.4);
+  font-family: 'RL Aqva Black', sans-serif;
+  letter-spacing: var(--header-letter-spacing);
+  margin-left: -96px;
+  text-align: left;
+  font-style: normal;
+  margin-top: 4rem;
+}
+
+.green-text {
+  color: var(--green);
+}
+
+.orange-text {
+  color: var(--orange);
+}
+
+.teal-text {
+  color: var(--teal);
+}
+
+#hero .previoustalab {
+  font-size: var(--title-font-size);
+  letter-spacing: var(--title-letter-spacing);
+  font-weight: 400;
+  margin-top: 60px;
+  text-align: left;
+}
+
+#hero .desc {
+  font-family: 'Fira Sans', sans-serif;
+  line-height: 150%;
+  text-align: left;
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  #hero {
+    padding-inline: 48px;
+  }
+  
+  #hero h1 {
+    font-size: calc(var(--header-font-size) * 1.2);
+    text-align: center;
+    margin-left: 0;
+  }
+}

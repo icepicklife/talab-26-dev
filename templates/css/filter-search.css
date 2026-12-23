@@ -1,0 +1,25 @@
+.filter-search .search {
+  padding: 12px 16px;
+  background: transparent;
+  width: fit-content;
+  border-bottom: 1px solid var(--black);
+  display: flex;
+}
+
+.filter-search .search-bar {
+  border: none;
+  background-color: transparent;
+  font-size: 16px;
+  font-weight: 400;
+  margin: 0 32px;
+}
+
+.filter-search .search-bar:focus {
+  outline: none;
+}
+
+.filter-search .search-bar::placeholder {
+  color: var(--black);
+  font-weight: 400;
+  font-size: 16px;
+}

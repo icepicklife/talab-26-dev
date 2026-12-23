@@ -1,0 +1,431 @@
+{% extends "base.html" %}
+{% block styles %}
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+  font-family: 'Fira Sans', sans-serif;
+}
+
+.attendance-entry .name {
+  color: #503F1A;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.attendance-entry .info {
+  color: #503F1A;
+  font-size: var(--tertiary-font-size);
+  font-style: italic;
+}
+
+.attendance-card {
+  display: flex;
+  flex-flow: column nowrap;
+  max-width: 1000px;
+  height: min-content;
+  margin: auto;
+  padding: 1rem;
+}
+
+.attendance-card .class-info .venue-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.attendance-card .class-info .description {
+  font-size: var(--secondary-font-size);
+  padding: 20px 0;
+}
+
+.attendance-all {
+  border: 1px solid #222F09;
+}
+
+.back-button {
+  border: 0;
+  text-align: left;
+  padding-bottom: 2rem;
+  text-decoration: none;
+  color: var(--teal-40)
+}
+
+.back-button:hover {
+  border: none;
+  color: var(--teal-70)
+}
+
+.attendance-card .class-info {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 1.5rem;
+  padding-left: 2rem;
+}
+
+.attendance-card .class-type {
+  font-size: var(--secondary-font-size);
+  letter-spacing: var(--secondary-letter-spacing);
+  min-height: 32px;
+}
+
+.attendance-card .class-type {
+  background-color: #826422 !important;
+  color: #FFFFFF !important;
+  padding: 6px 12px;
+}
+
+.attendance-card .datetime-container {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  column-gap: 16px;
+  padding: 2rem;
+}
+
+.attendance-card .datetime-container .date {
+  background-color: #826422;
+  text-transform: uppercase;
+  padding: 8px 24px;
+  border-radius: 8px;
+  color: var(--white);
+  font-weight: 600;
+  font-size: var(--subtitle-font-size);
+  letter-spacing: var(--secondary-letter-spacing);
+}
+
+.attendance-card .datetime-container .time {
+  font-style: italic;
+  font-size: var(--subtitle-font-size);
+  letter-spacing: var(--tertiary-letter-spacing);
+  color: #151515;
+  font-weight: 500;
+}
+
+.attendance-card .class-title {
+  font-size: var(--title-font-size);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+.attendance-card .class-venue {
+  padding: 0.5rem 1rem;
+  background: #503F1A;
+  border-radius: 8px;
+  font-size: var(--default-font-size);
+  align-self: flex-start;
+  color: white;
+}
+
+.attendance-card .search-wrapper {
+  display: grid;
+  width: 85%;
+  margin: auto;
+  grid-template-columns: 4fr 2fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.attendance-card .search-wrapper .search {
+  width: 100%;
+}
+
+.attendance-card .search-wrapper .search-bar {
+  width: 100%;
+}
+
+.attendance-card .attendees .attendance-entry {
+  margin: auto;
+  max-width: 95%;
+}
+
+.attendance-card .page-numbers {
+  width: 100%;
+  justify-content: center;
+  padding: 1rem;
+}
+
+#walkin-form .content-group {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: 24px;
+}
+
+#walkin-form .content-group input[type="number"], input[type="text"] {
+    padding: 16px 24px;
+    text-align: center;
+    border: none;
+    border-bottom: 1px solid var(--teal);
+    background-color: transparent;
+    width: 232px;
+}
+
+#walkin-form .content-group input[type="number"]::placeholder {
+    color: var(--cool-gray-400);
+}
+
+#walkin-form .content-group input[type="number"]::-webkit-outer-spin-button,
+#walkin-form .content-group input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#walkin-form .error-group, #walkin-form .success-group {
+    text-align: center;
+    margin: 16px 0 16px 0;
+  }
+
+#walkin-form .error-group p {
+  font-weight: 500;
+  color: var(--teal-90);
+}
+
+#walkin-form .success-group p{
+  font-weight: 500;
+  color: var(--red-500);
+}
+.error-group, .success-group {
+  text-align: center;
+}
+.error-group p {
+  color: var(--red);
+}
+.success-group p {
+  color: #1FB938;
+}
+
+.wrapper-all {
+  position: relative;
+}
+
+#popup {
+  background-color: rgba(0,0,0,0.25);
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  z-index: 100;
+}
+
+.popup-content {
+  position: relative;
+  text-align: center;
+  font-size: var(--default-font-size);
+  padding: 20px;
+  margin: 0 auto;
+  background-color: white;
+  width: 400px;
+  top: 30vh;
+}
+
+.student-details {
+  color: var(--green);
+  font-weight: bold;
+}
+
+.popup-buttons {
+  display: flex;
+  justify-content: center;
+
+  > * {
+    margin: 15px 5px 5px 0px;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+    #walkin-form .content-group {
+      flex-flow: column;
+      gap: 24px;
+      width: 100%;
+    }
+    #walkin-form .content-group input {
+      width: 100%;
+    }
+    #walkin-form .content-group input[type="number"],
+    input[type="text"] {
+      width: 100%;
+    }
+    .attendance-card .class-info {
+      padding: 1rem;
+      padding-left: 1rem;
+    }
+    .attendance-card .search-wrapper {
+      grid-template-columns: 1fr;
+    }
+    .attendance-card .search-wrapper .buttons {
+      grid-template-columns: 1fr;
+    }
+    #walkin-form .content-group {
+      flex-flow: column;
+      gap: 1rem;
+    }
+    #walkin-form .content-group input {
+      width: 100%;
+    }
+  }
+
+  input[type="checkbox"] {
+    grid-area: check;
+    accent-color: var(--teal);
+    height: initial;
+    width: initial;
+    transform: none;
+    margin-right: 15px;
+  }
+
+  .attendance-entry {
+    display: grid;
+    grid-template-areas: "check name";
+    grid-template-columns: 3rem;
+    column-gap: 4px;
+    max-width: 632px;
+    border-top: 1px solid #222F09 !important;
+    border-bottom: none !important;
+    padding: 12px 16px;
+    color: var(--teal);
+  }
+</style>
+{% endblock %}
+{% block content %}
+
+<div class="wrapper-all">
+  <div id="popup" style="{% if visible_popup %}display:block;{% else %}display:none;{% endif %}">
+    <div class="popup-content">
+      You have inputted <span class="student-details">{{ walkin_id }} - {{ walkin_surname }}</span>. Do you want to mark this student as <span class="student-details">{% if is_walkin %}WALK IN{% else %}ATTENDED{% endif %}</span>?
+      <input id="id-number" name="id_number" type="hidden" value="{{ walkin_id }}">
+      <div class="popup-buttons">
+        <button id="submit-walkin" name="{{ activity.slug }}" class="button s teal filled enabled">OK</button>
+        <button id="close-popup" class="button s filled cream enabled">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <div class="attendance-card">
+    <a class="back-button" href="{% url 'attendance-list' %}">Back to Attendance Checker</a>
+    <div class="attendance-all">
+      <div class="class-type {{ activity.class_template.class_type|slugify }}">
+          <p>{{ activity.class_template.class_type }}</p>
+      </div>
+      <section class="datetime-container">
+        <div class="date">
+        {{ activity.date|date:"M d" }} 
+        </div>
+        <div class="time">
+        {{ activity.start_time|date:"g:i A" }} -
+        {{ activity.end_time|date:"g:i A" }}
+        </div>
+      </section>
+      <div class="class-info">
+        <div class="class-title">{{activity.title}}</div>
+
+        <div class="venue-container">
+          <p class="class-venue">{{ activity.venue }}</p>
+          <p class="class-venue">{{ activity.language }}</p>
+          <p class="class-venue">{{ activity.slug }}</p>
+        </div>
+        <!--<p class="description">{{activity.description}}</p>-->
+      </div>
+
+      <div class="attendees">
+        <div class="success-group">
+          {% for message in messages %}
+          <p>{{ message }}</p>
+          {% endfor %}
+        </div>
+        <div class="error-group">
+            {% for error in errors %}
+                <p>{{ error }}.</p>
+            {% endfor %}
+        </div>
+        <form method="GET">
+          {% comment %} walk-in attendee form {% endcomment %}
+          <div id="walkin-form">
+            <div class="content-group">
+                <input id="student-id" name="student-id" type="number" value="{{ id_number }}" placeholder="Input Student's ID Number" required>
+                <button name="add-walkin" id="add-walkin" class="button outlined m teal enabled" onclick="$('#button-test-container .button').removeClass('blue').removeClass('red').removeClass('orange').removeClass('cream').removeClass('black').addClass('blue')">Add Walk-in</button>
+            </div>
+          </div>
+        </form>
+        <br/>
+        {% comment %} checklist for enlisted attendees {% endcomment %}
+        {% for attendee in activity.attendees.all %}
+          {% include 'components/attendance-entry.html' with attendee=attendee activity=activity %}
+        {% endfor %}
+      </div>
+      {% comment %}
+      {% include 'components/page-numbers.html' %} 
+      {% endcomment %}
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  // submit form whenever a checkbox is checked or unchecked
+  $(document).ready(function() {
+      $('input[type="checkbox"]').change(function() {
+          var checkboxId = $(this).attr('id');
+          var isChecked = $(this).prop('checked');
+          var classId = $(this).attr('name');
+          $.ajax({
+              type: 'POST',
+              url: '/attendance/' + classId,
+              data: {
+                  'checkbox_id': checkboxId,
+                  'is_checked': isChecked
+              },
+              success: function(response) {
+                window.location.href = '/attendance/' + classId;
+                  // Handle success (if needed)
+              },
+              error: function(error) {
+                  console.error('Error:', error);
+              }
+          });
+      });
+  });
+
+  var popup = document.getElementById("popup")
+  var openPopup = document.getElementById("add-walkin")
+  var closePopup = document.getElementById('close-popup')
+
+  openPopup.addEventListener('click', () => {
+    if(document.getElementByID('student-id').value!='')
+      popup.style.display = 'block';
+  })
+
+  closePopup.addEventListener('click', () => {
+    popup.style.display = 'none';
+  })
+
+  var idNumber = document.getElementById('id-number').value;
+
+  $(document).ready(function() {
+    $('#submit-walkin').click(function() {
+      var classId = $(this).attr('name');
+        $.ajax({
+            type: 'POST',
+            url: '/attendance/' + classId,
+            data: {
+              'id_number': idNumber
+            },
+            success: function(response) {
+                window.location.href = '/attendance/' + classId;
+            },
+            error: function(error) {
+                console.error('Error:', error);
+            }
+          });
+          window.location.href = '/attendance/' + classId;
+      });
+  });
+
+</script>
+
+{% endblock %}

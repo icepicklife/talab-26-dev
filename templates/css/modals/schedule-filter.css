@@ -1,0 +1,66 @@
+#schedule-filter-modal {
+    padding: 16px;
+    border: 1px solid var(--black);
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: flex-start;
+    row-gap: 20px;
+    background-color: var(--white);
+    max-width: 600px;
+}
+
+#schedule-filter-modal .label {
+    font-size: var(--default-font-size);
+    color: var(--red);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+#schedule-filter-modal > [class$="group"] {
+    height: 40px;
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    column-gap: 8px;
+    align-items: center;
+}
+
+#schedule-filter-modal .date-group .row-group,
+#schedule-filter-modal .time-group .row-group {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    column-gap: 32px;
+}
+
+#schedule-filter-modal .date-group .group,
+#schedule-filter-modal .time-group .group {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    column-gap: 24px;
+}
+
+#schedule-filter-modal .time-group {
+    height: unset;
+}
+
+#schedule-filter-modal .time-group .row-group:not(:last-child) .plus {
+    display: none;
+}
+
+#schedule-filter-modal .time-group .plus {
+    cursor: pointer;
+}
+
+#schedule-filter-modal .sort-group {
+    grid-template-columns: 92px 1fr;
+}
+
+#schedule-filter-modal .sort-group .row-group {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    column-gap: 8px;
+}

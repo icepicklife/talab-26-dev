@@ -1,0 +1,406 @@
+{% extends "base.html" %} {% block title %}{{activity.title}} | {{ block.super }}{% endblock %} {% load static %}  {% block styles %}
+<style>
+  main {
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .back-button {
+    border: 0;
+    text-align: left;
+    padding: 8px 0px;
+    text-decoration: none;
+    margin-bottom: 24px;
+    color: var(--teal);
+  }
+
+  .icon {
+    fill: var(--black);
+  }
+
+  .class-card {
+    margin: auto;
+    padding-top: 2rem;
+    padding-bottom: 5rem;
+    max-width: 1200px;
+    height: auto;
+    min-height: 0;
+    background: none;
+  }
+
+  .class-card:hover {
+    box-shadow: none;
+  }
+
+  .class-card .class-all {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    height: auto;
+    background: var(--white);
+    overflow: visible;
+    gap: 0;
+  }
+  .class-card .class-info,
+  .class-card .class-details { min-height: 0; }
+  .class-card .class-info { 
+    flex: 0 1 60%;
+    max-width: 60%;
+    overflow: visible;
+  }
+  .class-card .class-details { 
+    flex: 0 0 40%;
+    max-width: 40%;
+    overflow-y: hidden; 
+  }
+
+  .class-card .class-info .enlisted-tag {
+    font-size: var(--secondary-font-size);
+    width: auto;
+  }
+
+  .class-card .class-info .datetime-container .date {
+    color: var(--white);
+    font-size: var(--subtitle-font-size);
+    background-color: var(--cyan-800);
+    padding: 4px 12px;
+    border-radius: 26px;
+    font-family: 'Fira Sans', 'Work Sans', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  .class-card .class-info .datetime-container .time {
+    color: var(--black);
+    font-size: var(--subtitle-font-size);
+    font-weight: 700;
+    background-color: #FFFFFF;
+    padding: 4px 12px;
+    border-radius: 26px;
+    font-family: 'Fira Sans', 'Work Sans', sans-serif;
+    font-size: 12px;
+  }
+
+  .class-card .class-info .title {
+    font-size: 35px;
+    font-style: normal;
+    color: var(--teal);
+    font-weight: 700;
+    margin: 16px 0px;
+    font-family: "EB Garamond"
+  }
+
+  .class-card .class-info .venue-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .class-card .class-info .venue {
+    padding: 12px 24px;
+    font-size: var(--secondary-font-size);
+    font-style: bold;
+    margin: 4px 0px;
+    display: inline-block;
+  }
+
+  .class-card .class-info .description {
+    font-size: var(--secondary-font-size);
+    padding: 20px 0;
+    max-height: 340px;
+    overflow-y: auto;
+    word-wrap: break-word;
+    scrollbar-width: thin;
+  }
+  .class-card .class-info .description::-webkit-scrollbar { width: 8px; }
+  .class-card .class-info .description::-webkit-scrollbar-track { background: #f1f1f1; }
+  .class-card .class-info .description::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 4px; }
+
+  .class-card .class-info button {
+    margin-top: auto;
+    width: 350px;
+  }
+
+  .class-card .class-details {
+  border-left: 1px solid #222F09;
+    display: flex;
+    flex-direction: column;
+    max-height: none;
+  }
+
+  .class-card .class-details .speakers-header {
+    padding: 1rem;
+    font-weight: 600;
+    font-size: var(--title-font-size);
+    color: var(--cyan);
+  }
+
+  .class-card .class-details .speakers {
+    border: none;
+    overflow-y: auto;
+    height: 50vh;
+  }
+  @media only screen and (min-width: 769px) {
+    .class-card .class-details .speakers { height: 50vh; }
+  }
+
+  .wrap {
+    margin: 0 32px;
+  }
+
+  .button-container {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start;  
+  }
+
+  .button {
+    padding: 10px 20px;
+    display: inline-block;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: auto;
+  }
+
+  .button-anchor {
+    text-decoration: none;
+  }
+
+  #details {
+    position: relative
+  }
+
+  .leftshape {
+    position: absolute;
+    width: 80%;
+    max-width: 100px;
+    margin-top: 130px;
+    margin-left: 100px;
+    z-index: 1;
+    }
+
+  .downshape {
+    position: absolute;
+    width: 80%;
+    max-width: 300px; 
+    margin-top: -350px;
+    margin-left: 1500px; 
+    transform: translateX(-50%) scaleX(-1);
+  }
+
+  .upshape {
+    position: absolute;
+    width: 80%;
+    max-width: 400px; 
+    margin-top: 20px;
+    margin-left: 1200px; 
+    transform: scale(-1, -1);
+  }
+  
+  .leftshape {
+    position: absolute;
+    width: 8vw; 
+    max-width: 100px; 
+    margin-top: 10vh;
+    left: 2.5vw; 
+    z-index: -1;
+    }
+
+  .upshape {
+    position: absolute;
+    width: 50vw !important;
+    max-width: 400px; 
+    margin-top: 4vh;
+    right: -8vw; 
+    transform: scale(-1, -1);  
+  }
+
+  @media only screen and (max-width: 1050px) {
+    .class-card .class-details .speakers-header {
+      font-size: 26px;
+    }
+  }
+
+  @media only screen and (max-width:768px) {
+    .class-card {
+      height: auto;
+      padding-top: 1.5rem;
+      padding-bottom: 3rem;
+      min-height: 0;
+    }
+
+    .class-card .class-all {
+      flex-direction: column;
+      height: auto;
+      overflow: visible;
+    }
+
+    .class-card .class-info,
+    .class-card .class-details {
+      flex: 1 1 100%;
+      width: 100%;
+      max-width: 100% !important;
+      overflow: visible;
+    }
+
+    .class-card .class-info {
+  border-bottom: 1px solid #222F09;
+      padding: 20px 16px 8px;
+    }
+
+    .class-card .class-details {
+      border: none;
+      padding-top: 0;
+    }
+
+    .class-card .class-details .speakers {
+      padding: 10px 20px 20px 10px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .class-card .class-details .speakers-header { padding-left: 10px; }
+    .class-card .class-info .title {
+      display: block;
+      -webkit-line-clamp: unset;
+      line-clamp: unset;
+      overflow: visible;
+      text-overflow: initial;
+      word-break: break-word;
+    }
+
+    .class-card .class-info .description,
+    .class-card .class-info .title { overflow-wrap: anywhere; }
+    .class-card .class-info .venue-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .class-card .class-info .venue {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: initial;
+      word-break: break-word;
+      flex: 0 1 auto;
+      max-width: 100%;
+    }
+
+    .button-container { flex-direction: column; width: 100%; align-items: stretch; }
+    .class-card .class-info button,
+    .class-card .class-info input[type=submit],
+    .button-container form,
+    .button-container .button { width: 100% !important; }
+    .class-card .class-info .button { font-size: 14px; padding: 15px; }
+  }
+
+  @media only screen and (max-width: 600px) {
+    .class-card .class-info .title {
+      font-size: calc(var(--header-font-size) * 0.85);
+      margin: 12px 0;
+    }
+    .class-card .class-info .venue {
+      font-size: calc(var(--secondary-font-size) * 0.9);
+      padding: 8px 16px;
+    }
+  }
+  
+  @media only screen and (max-width: 430px) {
+    .wrap { margin: 0 16px; }
+    .class-card { padding-top: 1rem; }
+    .class-card .class-info { padding: 16px 12px 4px; }
+    .class-card .class-details .speakers { padding: 10px 12px 16px 8px; }
+    .class-card .class-info .datetime-container { flex-wrap: wrap; row-gap: 8px; }
+    .class-card .class-info button, .class-card .class-info .button { width: 100%; }
+  }
+  
+</style>
+{% endblock %} {% block content %}
+
+<div class="circle-group xl up desktop">
+        <img src="{% static 'components/talab24components/Old Group.webp' %}" class="leftshape" alt="Group of Circles" />
+</div>
+<div class="circle-group xl up desktop">
+        <img src="{% static 'components/talab24components/CyanWave.webp' %}" class="upshape" alt="Circle Waves" />
+</div>
+
+<div class="wrap">
+  <div class="class-card class-card-detail">
+    <a class="back-button" href="{{ request.META.HTTP_REFERER }}"><img src="{% static 'arrow-left.svg' %}" class="icon" /> Back to Schedule</a>
+    <div class="class-type {{ activity.class_type|slugify }}">
+      <p>{{ activity.class_type }}</p>
+    </div>
+
+    <div class="class-all">
+      
+      <div class="class-info">
+        {% if is_enlisted %}
+        <div class="enlisted-tag">
+          <p class="enlisted">Enlisted</p>
+        </div>
+        {% endif %}
+        <div class="datetime-container">
+          <p class="date">{{ activity.date|date:'F j' }}</p>
+          <p class="time">{{ activity.start_time|date:'g A' }} - {{ activity.end_time|date:'g A' }}</p>
+        </div>
+        <h2 class="title">{{ activity.title }}</h2>
+        <div class="venue-container">
+          <p class="venue">{{ activity.venue }}</p>
+          <p class="venue">{{ activity.language }}</p>
+          <p class="venue">{{ activity.slug }}</p>
+        </div>
+        <div id="activity-description" class="description">{{ activity.description|linebreaksbr }}</div>
+            
+        <div class="button-container">
+          {% if request.user.is_authenticated and is_enlistment and not is_volunteer and not is_enlisted and not has_conflict and activity.remaining_slots >= 1 %}
+            <form method="POST" action="{% url 'enlistment-confirm' slug=activity.slug %}">
+                {% csrf_token %}
+                <input type="submit" value="Enlist in this activity ({{activity.remaining_slots}} {% if activity.remaining_slots > 1 %}slots{% else %}slot{% endif %} left)" class="button m filled teal enabled" />
+            </form>
+          {% elif request.user.is_authenticated and is_enlisted %}
+            <form method="POST" action="{% url 'delistment-confirm' slug=activity.slug %}">
+              {% csrf_token %}
+              <input type="submit" value="DELIST" class="button s outlined teal enabled" />
+            </form>
+          {% elif activity.remaining_slots == 0  and request.user.is_authenticated %}
+              <button class="button s outlined disabled">FULL</button>
+          {% elif request.user.is_authenticated and has_conflict %}
+              <input type="submit" value="CONFLICT" class="button s outlined disabled" />
+          {% endif %}
+        </div>
+        <br/>
+      </div>
+
+      <div class="class-details">
+        <div class="speakers">
+          <p class="speakers-header">SPEAKERS</p>
+          {% for speaker in activity.speakers.all %} {% include 'components/speaker-card.html' with size='s' %} {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const container = document.querySelector('.button-container');
+  if (!container) return;
+
+  container.addEventListener('submit', function (e) {
+    const form = e.target;
+    const submits = form.querySelectorAll('input[type="submit"], button[type="submit"]');
+    submits.forEach(function (btn) { btn.disabled = true; btn.classList.remove('enabled'); btn.classList.add('disabled'); });
+
+    const other = container.querySelectorAll('input[type="submit"], button[type="submit"]');
+    other.forEach(function (btn) { btn.disabled = true; btn.classList.remove('enabled'); btn.classList.add('disabled'); });
+  }, true);
+});
+</script>
+{% endblock %}

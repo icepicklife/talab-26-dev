@@ -1,0 +1,555 @@
+{% extends 'base.html' %} {% block title %}List of Activities | {{ block.super }}{% endblock %} {% block styles %}
+{% load static %}
+<style>
+  
+  main {
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  #hero {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: clamp(24px, 6vw, 90px);
+    align-items: center;
+    padding: clamp(50px, 8vh, 100px) clamp(20px, 15vw, 200px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+
+  #hero .col-1 .welcome {
+    color: var(--brand-primary-orange, #fcb042);
+    font-size: var(--header-font-size);
+    letter-spacing: var(--header-letter-spacing);
+    margin: 0 0 20px;
+  }
+
+  #hero .col-1 .button-group {
+    display: flex;
+    flex-flow: row nowrap;
+    column-gap: 32px;
+  }
+
+  #hero .col-2 {
+    background-color: gray;
+  }
+
+  .text-container {
+    display: grid;
+    grid-template-rows: min-content 1fr;
+    align-items: flex-start;
+    /* padding: 72px 150px 110px; */
+    position: relative;
+    /* overflow: hidden; */
+  }
+
+  .text-container .title,
+  .text-container .subtitle,
+  .text-container .year {
+    font-size: clamp(2.5rem, 6vw, var(--big-header-font-size));
+    line-height: var(--big-header-line-height);
+    font-family: 'RL Aqva Black', 'Work Sans', sans-serif;
+    font-style: normal;
+    font-synthesis: none;
+  }
+
+  .text-container .title {
+    color: #DD702D; /* updated per request */
+  }
+
+  .text-container .subtitle {
+    /* text-shadow: 1px 1px 0 var(--blue), -1px -1px 0 var(--blue), 1px -1px 0 var(--blue), -1px 1px 0 var(--blue), 1px 1px 0 var(--blue); */
+    color: #8CB33D; /* updated per request */
+  }
+
+  .text-container .year {
+    color: #8CB33D; /* updated per request */
+  }
+
+  .search-filter {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 3rem auto;
+    width: fit-content;
+    gap: 24px;
+  }
+
+  .class-card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 843px;
+    width: 100%;
+    margin: 0 auto 64px;
+  }
+
+  /* Dropdown layering override */
+  .dropdown-filter, .dropdown-filter .filter-dropdown { position: relative; z-index: 300; }
+  .dropdown-filter .filter-dropdown .option-container { z-index: 350; }
+
+  .class-card .class-info .title {
+    min-width: 234px;
+  }
+
+  .desc p {
+    line-height: 150%;
+    font-family: 'Fira Sans', 'Work Sans', sans-serif;
+    font-style: normal;
+    font-size: clamp(0.875rem, 2vw, 1rem);
+  }
+
+  .classlist-wrapper {
+    display: grid;
+    grid-template-rows: min-content 1fr;
+    gap: 1.25rem;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-weight: 400;
+  }
+
+  h1.schedule {
+    text-align: center;
+    /* text-shadow: 1px 1px 0 var(--red), -1px -1px 0 var(--red), 1px -1px 0 var(--red), -1px 1px 0 var(--red), 1px 1px 0 var(--red); */
+    color: var(--teal);
+    margin-bottom: 1.2rem;
+    font-family: 'RL Aqva Black', 'Work Sans', sans-serif;
+    font-style: normal;
+    font-synthesis: none;
+  }
+
+
+  .week-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    margin: 0 auto 2rem auto;
+    gap: 0.5rem;
+  }
+
+@media screen and (min-width: 1600px) {
+  #hero {
+    padding: clamp(80px, 10vh, 120px) clamp(100px, 20vw, 300px);
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  #hero {
+    padding: clamp(40px, 6vh, 80px) clamp(20px, 8vw, 100px);
+    column-gap: clamp(20px, 4vw, 60px);
+  }
+}
+
+@media screen and (max-width: 992px) {
+  #hero {
+    padding: clamp(40px, 5vh, 70px) clamp(20px, 6vw, 80px);
+    column-gap: clamp(16px, 3vw, 40px);
+  }
+
+  .class-card-container {
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+  }
+}
+
+@media screen and (max-width: 816px) {
+  .week-buttons {
+    display: grid;
+    grid-template-columns: max-content;
+    justify-content: center;
+    width: 75%;
+    gap: 1rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  #hero {
+    padding: clamp(32px, 4vh, 50px) clamp(16px, 4vw, 32px);
+    column-gap: clamp(12px, 2vw, 24px);
+  }
+}
+
+@media screen and (max-width: 576px) {
+  #hero {
+    padding: clamp(30px, 5vh, 50px) clamp(12px, 3vw, 20px);
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    row-gap: clamp(16px, 3vh, 24px);
+    column-gap: 0;
+  }
+
+  #hero .text-container {
+    align-self: center;
+    justify-content: flex-start;
+    margin: 0 auto clamp(16px, 2vh, 24px);
+  }
+
+  .class-card-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* AJAX Loading styles */
+#classes-content.loading {
+  position: relative;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+#classes-content.loading::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid var(--brand-primary-orange, #fcb042);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  z-index: 1000;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+#pagination-container {
+  margin: 2rem 0;
+  padding: 0 12px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#pagination-container .page-numbers {
+  display: inline-flex;
+  justify-content: center;
+}
+
+@media screen and (max-width: 576px) {
+  #pagination-container {
+    margin: 1rem 0;
+    padding: 0 8px;
+  }
+}
+
+</style>
+{% endblock %} {% block content %}
+<!-- <div class="classlist-wrapper"> -->
+  <div id="hero" class="main-wrapper">
+    <div class="text-container">
+      <h1 class="title">TALAB</h1>
+      <h1 class="subtitle">Activities</h1>
+  <h1 class="year">'25</h1>
+    </div>
+
+    <div class="desc">
+      <p>
+        The <b>Talakayang Alay sa Bayan (TALAB)</b> is a series of events aimed at providing students with opportunities to reflect on the various issues confronting the nation. It is an annual event of the Ateneo, giving space for reflection on issues affecting the country. If you're unsure about your batch number, simply press the button below to get started.
+      </p>
+      <br />
+      <div>
+        <a href="/batching" class="button-anchor">
+          <button class="button filled m green enabled" onclick="$('#button-test-container .button').removeClass('s').removeClass('m').removeClass('l').addClass('s')">Check My Batch Number</button>
+        </a>
+      </div>
+    </div>
+  </div>
+  <!--
+  <div id="title" class="deco-circles l right">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+  -->
+  <div id="classes-header">
+  <h1 class="schedule" style="font-size: var(--big-header-font-size); color: #DD702D;">Schedule</h1>
+  </div>
+  <div class="week-buttons">
+    <button id="bothweeks" class="button outlined m teal enabled" onclick="toggleSelected(this, '')">Both Weeks</button>
+    <button id="week1" class="button outlined m teal enabled" onclick="toggleSelected(this, 'week1')">Week 1 (October 13-18)</button>
+    <button id="week2" class="button outlined m teal enabled" onclick="toggleSelected(this, 'week2')">Week 2 (October 19-31)</button>
+  </div>
+    <div class="search-filter">
+      <div class="dropdown-filter">
+        {% include 'components/filter-dropdown.html' with activity_types=activity_types %}
+      </div>
+      <div class="filter-search">
+          {% include 'components/filter-search.html' %}
+      </div>
+      <label for="price-filter">Price</label>
+      <select id="price-filter" onchange="filterClassesByPrice(this.value)">
+        <option value="">All Prices</option>
+        <option value="free">Free</option>
+        <option value="paid">Paid</option>
+      </select>
+  <a href="{% url 'activities' %}"><button class="button filled m cyan enabled" type="button">Clear Search</button></a>
+    </div>
+  </form>
+  
+  <div id="classes-content">
+    <div class="class-card-container">
+      {% include 'components/class-cards-list.html' %}
+    </div>
+    
+    {% if is_paginated %}
+      <div id="pagination-container">
+        {% include 'components/page-numbers.html' %}
+      </div>
+    {% endif %}
+  </div>
+  
+<!-- </div> -->
+<!-- <br /><br /><br /><br /> -->
+{% endblock %}
+{% block scripts %}
+<script>
+  // getting the date parameter from the url if present
+  $(document).ready(function() {
+    selectOnLoad();
+  });
+
+  function selectOnLoad() {
+    const url = new URL(window.location.href);
+    const date = url.searchParams.get('date');
+    const search = url.searchParams.get('q');
+    const activity_type = url.searchParams.get('activity_type');
+    const price = url.searchParams.get('price');
+    $('.week-buttons .button').removeClass('filled');
+    if(date === null) {
+    
+    } else {
+      if (date == "week1") {
+        $('#week1').removeClass('outlined').addClass('filled');
+      } else if (date == "week2") {
+        $('#week2').removeClass('outlined').addClass('filled');
+      } else {
+        $('#bothweeks').removeClass('outlined').addClass('filled');
+        console.log("added both weeks");
+      }
+      window.location.hash = "#classes-header"
+
+    } 
+    if(search === null) {
+
+    } else {
+      window.location.hash = "#classes-header"
+    }
+
+    if(activity_type === null) {
+
+    } else {
+      const input = document.getElementById('input');
+      input.value = activity_type;
+      window.location.hash = "#classes-header"
+    }
+
+    if(price !== null) {
+      document.getElementById('price-filter').value = price;
+      window.location.hash = "#classes-header";
+    }
+    
+  }
+
+  function filterClassesByType() {
+    const url = new URL(window.location.href);
+    const activity_type = $('#input').val(); 
+    url.searchParams.set('activity_type', activity_type);
+
+    url.searchParams.delete('page');
+    window.location.href = url.toString();
+}
+
+function selectOption(value) {
+  const input = document.getElementById('input');
+  input.value = value; 
+  const url = new URL(window.location.href);
+  url.searchParams.set('activity_type', value);
+  url.searchParams.delete('page');
+  window.location.href = url.toString();
+  toggleDropdown(); 
+}
+
+function filterClassesByPrice(value) {
+  const url = new URL(window.location.href);
+  if (value) {
+    url.searchParams.set('price', value);
+  } else {
+    url.searchParams.delete('price');
+  }
+  url.searchParams.delete('page');
+  window.location.href = url.toString();
+}
+
+  function searchClasses() {
+    search_term = $('.search-bar').val(); 
+    const url = new URL(window.location.href);
+    url.searchParams.set('q', search_term)
+
+    url.searchParams.delete('page');
+    window.location.href = url.toString();
+  }
+
+  function toggleSelected(button, week) {
+    $('.week-buttons .button').removeClass('filled');
+    
+    $(button).addClass('filled');
+    
+    const url = new URL(window.location.href);
+    url.searchParams.set('date', week);
+    url.searchParams.delete('page');
+  
+    window.location.href = url.toString();
+    
+  }
+
+  // AJAX Pagination functionality
+  function loadPage(pageNumber) {
+    // Show loading state
+    $('#classes-content').addClass('loading');
+    
+    // Get current URL parameters
+    const currentUrl = new URL(window.location.href);
+    const searchParams = new URLSearchParams(currentUrl.search);
+    searchParams.set('page', pageNumber);
+    
+    // Make AJAX request
+    $.ajax({
+      url: '{% url "activities-ajax" %}',
+      type: 'GET',
+      data: Object.fromEntries(searchParams),
+      dataType: 'json',
+      headers: {
+        'X-Requested-With': 'XMLHttpRequest',
+      },
+      beforeSend: function(xhr, settings) {
+        // Get CSRF token
+        const csrftoken = $('[name=csrfmiddlewaretoken]').val() || 
+                         document.querySelector('[name=csrfmiddlewaretoken]')?.value ||
+                         getCookie('csrftoken');
+        if (csrftoken) {
+          xhr.setRequestHeader("X-CSRFToken", csrftoken);
+        }
+      },
+      success: function(response) {
+        if (response.success) {
+          // Update class cards
+          $('.class-card-container').html(response.class_cards_html);
+          
+          // Update pagination
+          if (response.total_pages > 1) {
+            $('#pagination-container').html(response.pagination_html);
+            $('#pagination-container').show();
+          } else {
+            $('#pagination-container').hide();
+          }
+          
+          // Update URL without page reload
+          currentUrl.searchParams.set('page', pageNumber);
+          window.history.pushState({page: pageNumber}, '', currentUrl.toString());
+          
+          // Scroll to top of classes section
+          document.getElementById('classes-header').scrollIntoView({ 
+            behavior: 'smooth' 
+          });
+          
+          // Re-bind pagination event handlers
+          bindPaginationEvents();
+        } else {
+          console.error('AJAX pagination failed:', response.error);
+          // Fallback to regular page load
+          window.location.href = currentUrl.toString();
+        }
+      },
+      error: function(xhr, status, error) {
+        console.error('AJAX pagination error:', {
+          status: xhr.status,
+          statusText: xhr.statusText,
+          error: error,
+          response: xhr.responseText
+        });
+        
+        // Show user-friendly error message
+        if (xhr.status === 400) {
+          alert('Invalid page number. Redirecting to first page.');
+          currentUrl.searchParams.set('page', '1');
+        } else if (xhr.status >= 500) {
+          alert('Server error occurred. Please try again.');
+        }
+        
+        // Fallback to regular page load
+        window.location.href = currentUrl.toString();
+      },
+      complete: function() {
+        $('#classes-content').removeClass('loading');
+      }
+    });
+  }
+
+  // Helper function to get CSRF cookie
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+
+  function bindPaginationEvents() {
+    // Bind click events to pagination links
+    $(document).off('click', '.page-numbers a[data-page]');
+    $(document).on('click', '.page-numbers a[data-page]', function(e) {
+      e.preventDefault();
+      const pageNumber = $(this).data('page');
+      loadPage(pageNumber);
+    });
+    
+    // Bind keyboard events for accessibility
+    $(document).off('keydown', '.page-numbers a[data-page]');
+    $(document).on('keydown', '.page-numbers a[data-page]', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const pageNumber = $(this).data('page');
+        loadPage(pageNumber);
+      }
+    });
+  }
+
+  // Initialize pagination events when document is ready
+  $(document).ready(function() {
+    // Configuration: Enable AJAX pagination (set to false to disable)
+    const AJAX_PAGINATION_ENABLED = true;
+    
+    if (AJAX_PAGINATION_ENABLED) {
+      bindPaginationEvents();
+      
+      // Handle browser back/forward buttons
+      window.addEventListener('popstate', function(event) {
+        if (event.state && event.state.page) {
+          loadPage(event.state.page);
+        } else {
+          // Reload page if no state
+          window.location.reload();
+        }
+      });
+    }
+  });
+</script>
+{% endblock %}

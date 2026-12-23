@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% block styles %}
+<style>
+
+#attendance-container .heading-container {
+  width: 100%;
+  text-align: center;
+  margin-top: 10%;
+}
+
+#attendance-container .heading {
+    font-size: var(--big-header-font-size);
+    letter-spacing: var(--big-header-letter-spacing);
+    font-family: 'RL Aqva Black', "EB Garamond", serif;
+    color: var(--black);
+    font-style: normal;
+    font-weight: 900;
+    margin: 0 10px 28px;
+}
+
+#attendance-container .heading .attendance-word {
+  color: var(--attendance-orange);
+  font-style: normal;
+}
+#attendance-container .heading .checker-word {
+  color: var(--attendance-green);
+  font-style: normal;
+}
+
+
+#attendance-container > .button {
+    margin: 0 auto;
+    display: block;
+}
+
+
+
+
+.schedule-wrapper {
+  display: grid;
+  grid-template-rows: min-content 1fr;
+  gap: 1.25rem;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.search-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  align-items: center;
+  width: fit-content;
+  margin: 0 auto 2rem auto;
+}
+
+.week-buttons {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  margin: 0 auto 2rem auto;
+  gap: 0.5rem;
+}
+
+.class-card-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 843px;
+  width: 100%;
+  margin: 0 auto 24px;
+}
+
+.page-numbers {
+  justify-content: center;
+}
+
+@media screen and (max-width: 992px) {
+  .class-card-container {
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+  }
+}
+
+@media screen and (max-width: 816px) {
+  .week-buttons {
+    display: grid;
+    grid-template-columns: max-content;
+    justify-content: center;
+    width: 75%;
+    margin: 0 auto 2rem auto;
+    gap: 1rem;
+  }
+  .search-wrapper {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 580px) {
+  .class-card-container {
+    grid-template-columns: repeat(1 , 1fr);
+  }
+}
+
+</style>
+{% endblock styles %}
+{% block content %}
+<div id="attendance-container">
+    <div class="heading-container">
+      <h2 class="heading">
+        <span style="font-family: 'RL Aqva Black','Work Sans',sans-serif; color: #DD702D;">Attendance</span>
+        <span style="font-family: 'RL Aqva Black','Work Sans',sans-serif; color: #8CB33D;">Checker</span>
+      </h2>
+    </div>
+
+    <div class="schedule-wrapper">
+      <div class="week-buttons">
+        <button id="bothweeks" class="button outlined m teal enabled" onclick="toggleSelected(this, '')">Both Weeks</button>
+        <button id="week1" class="button outlined m teal enabled" onclick="toggleSelected(this, 'week1')">Week 1 (October 13-18)</button>
+        <button id="week2" class="button outlined m teal enabled" onclick="toggleSelected(this, 'week2')">Week 2 (October 19-31)</button>
+      </div>
+      <div class="search-wrapper">
+        {% include 'components/filter-search.html' with mode='attendance' search=search_query%}
+        <button class="button m cyan filled enabled" onclick="window.location.href={% url 'attendance-list' %}">Clear Search</button>
+      </div>
+      <div class="class-card-container">
+        {% for activity in activities %}
+          {% include 'components/class-card.html' with footer_mode='attendance' role='Volunteer' %}
+        {% endfor %}
+      </div>
+      {% comment %}
+      {% include 'components/page-numbers.html' %} 
+      {% endcomment %}
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  // getting the date parameter from the url if present
+  $(document).ready(function() {
+    selectOnLoad();
+  });
+
+  function selectOnLoad() {
+    const url = new URL(window.location.href);
+    const date = url.searchParams.get('date');
+    console.log(date);
+    $('.week-buttons .button').removeClass('filled');
+    if(date === null) {
+      
+    } else if (date == "week1") {
+      $('#week1').removeClass('outlined').addClass('filled');
+    } else if (date == "week2") {
+      $('#week2').removeClass('outlined').addClass('filled');
+    } else {
+      $('#bothweeks').removeClass('outlined').addClass('filled');
+      console.log("added both weeks");
+    }
+  }
+
+  function toggleSelected(button, week) {
+    $('.schedule-wrapper .button').removeClass('filled');
+    
+    $(button).addClass('filled');
+    const url = new URL(window.location.href);
+    url.searchParams.set('date', week);
+    url.searchParams.delete('page')
+
+    window.location.href = url.toString();
+  }
+</script>
+
+{% endblock %}

@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+{% block styles %}
+<style>
+#hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+    align-items: center;
+    padding: 72px 192px;
+}
+
+#hero .col-1 .welcome {
+    color: var(--brand-primary-orange, #FCB042);
+    font-size: var(--header-font-size);
+    letter-spacing: var(--header-letter-spacing);
+    font-weight: bold;
+    margin: 0 0 20px;
+}
+
+#hero .col-1 .desc {
+    margin: 0 0 32px;
+}
+
+#hero .col-1 .button-group {
+    display: flex;
+    flex-flow: row nowrap;
+    column-gap: 32px;
+}
+
+#hero .col-2 {
+    height: 315px;
+    background-color: gray;
+}
+
+.text-container {
+    display: grid;
+    grid-template-rows: min-content 1fr;
+    column-gap: 120px;
+    align-items: flex-start;
+    padding: 72px 150px 110px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.text-container .deco-circles {
+    position: relative;
+    margin-top: 36px;
+}
+
+.text-container .title,
+.text-container .subtitle,
+.text-container .year {
+    font-size: var(--big-header-font-size);
+    line-height: var(--big-header-line-height);
+    max-width: 720px;
+}
+
+.text-container .title {
+    color: var(--blue);
+}
+
+.text-container .subtitle {
+    color: transparent;
+    -webkit-text-stroke: var(--big-header-text-stroke-width) var(--blue);
+}
+
+.text-container .year {
+    font-size: 128px;
+    color: var(--blue);
+}
+
+.text-container .desc {
+    margin: 64px 0 0 256px;
+    max-width: 500px;
+}
+
+.text-container .deco-single-circle {
+    right: -124px;
+    top: 50%;
+    transform: translate(0, -50%);
+}
+
+.desc p {
+  line-height: 24px;
+}
+
+.schedule-wrapper {
+  display: grid;
+  grid-template-rows: min-content 1fr;
+  gap: 1.25rem;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+.schedule-wrapper h1 {
+  color: #DD702D; /* unified schedule heading color */
+  -webkit-text-stroke: 0; /* remove stroke since solid color requested */
+}
+
+.class-card-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 843px;
+  width: 100%;
+  margin: 0 auto 24px;
+}
+
+
+
+.search-wrapper {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+@media screen and (max-width: 1200px) {
+  
+}
+
+@media screen and (max-width: 992px) {
+
+}
+
+@media screen and (max-width: 768px) {
+    .class-card-container {
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+  }
+}
+
+@media screen and (max-width: 576px) {
+    .class-card-container {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+{% endblock %}
+{% block content %}
+  <div>
+    <div id="hero" class="main-wrapper">
+      <div class="text-container">
+        <h1 class="title">Hi, {{ student.given_name }}.</h1>
+      </div>
+      <div class="desc">
+        <p>
+          You have been credited a total of <b>{{ credited_hours }}</b> hour(s) of activities.
+        </p>
+      </div>
+    </div>
+    <div class="schedule-wrapper">
+      <div>
+        <h1 style="font-size: var(--big-header-font-size)">Your enlisted activities</h1>
+      </div>
+
+      {% comment %} TODO: replace with error component or better designed div {% endcomment %}
+      <div>
+        {% if credited_hours.seconds < 14400 %}
+        <p>Enlistment is incomplete</p>
+        {% elif credited_hours.seconds >= 14400 %}
+        <p>Complete enlistment</p>
+        {% endif %}
+      </div>
+
+      <div>
+        <button class="button outlined l orange selected" onclick="$('#button-test-container .button').removeClass('blue').removeClass('red').removeClass('orange').removeClass('cream').removeClass('black').addClass('blue')">Both Weeks</button>
+        <button class="button outlined l orange enabled" onclick="$('#button-test-container .button').removeClass('blue').removeClass('red').removeClass('orange').removeClass('cream').removeClass('black').addClass('blue')">Week 1 (October 13-18)</button>
+        <button class="button outlined l orange enabled" onclick="$('#button-test-container .button').removeClass('blue').removeClass('red').removeClass('orange').removeClass('cream').removeClass('black').addClass('blue')">Week 2 (October 19-31)</button>
+      </div>
+      <div class="search-wrapper">
+        {% include 'components/filter-search.html' %}
+        <button class="button filled m blue enabled" onclick="$('#button-test-container .button').removeClass('blue').removeClass('red').removeClass('orange').removeClass('cream').removeClass('black').addClass('blue')">Filter and Search</button>
+      </div>
+      <div class="class-card-container">
+        {% for enlistment in enlistments %}
+          <div class="temp-card-container">
+            {% include 'components/class-card.html' with class=enlistment.activity is_enlisted=True footer_mode='details' only %}
+            <p>Credited: {{ enlistment.activity.duration }}</p>
+          </div>
+        {% endfor %}
+      </div>
+      <div>
+        {% include 'components/page-numbers.html' with current_page='2' left='12' right='5' show_ellipsis=True only %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

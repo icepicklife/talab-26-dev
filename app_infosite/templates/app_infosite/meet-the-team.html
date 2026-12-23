@@ -1,0 +1,326 @@
+{% extends 'base.html' %} {% load static %} {% block title %} Developers | {{ block.super }} {% endblock %} {% block styles %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
+  :root {
+    --orange: #dd702d;
+    --teal: #73cbe1;
+    --green: #8cb33d;
+    --yellow: #f7c556;
+  }
+  @font-face {
+    font-family: 'RL Aqva Black';
+    src: url('/static/fonts/RL Aqva Black.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  #meettheteam {
+    display: grid;
+    align-items: center;
+    padding: 100px 192px;
+    overflow-x: hidden;
+  }
+  #meettheteam .title {
+    font-size: calc(var(--header-font-size) * 2.4);
+    font-family: 'RL Aqva Black', sans-serif;
+    letter-spacing: var(--header-letter-spacing);
+    text-align: center;
+    z-index: 2;
+    padding-bottom: 48px;
+    font-style: normal;
+  }
+  #meettheteam .title .filled1 {
+    color: var(--green);
+  }
+  #meettheteam .title .filled2 {
+    color: var(--orange);
+  }
+  .container {
+    display: grid;
+    grid-template-columns: repeat(2, 400px);
+    justify-content: center;
+    column-gap: 64px;
+    row-gap: 64px;
+  }
+  .dev-card {
+    width: 400px;
+    background-color: #eedfbf;
+    border-radius: 2rem;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .dev-card::before,
+  .dev-card::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 10px;
+  }
+  .dev-card::before {
+    top: 0;
+  }
+  .dev-card::after {
+    bottom: 0;
+  }
+  .dev-card-header {
+    width: 80%;
+    color: white;
+    padding: 4px 20px;
+    border-bottom-right-radius: 20px;
+  }
+  .dev-card-header h2 {
+    margin: 0;
+    font-size: 14px;
+    color: white;
+    font-family: 'Fira Sans', sans-serif;
+    font-weight: 900;
+  }
+  .dev-card-body {
+    padding-block: 10px;
+    margin-left: 20px;
+    position: relative;
+    z-index: 2;
+    background-color: #eedfbf;
+  }
+  .dev-card-body h1 {
+    margin: 0 0 10px 0;
+    color: black;
+    font-size: 20px;
+    font-family: 'Fira Sans', sans-serif;
+    font-style: normal;
+    font-weight: 900;
+  }
+  .dev-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .dev-card-tags span {
+    border: 2px solid #1a1a1a;
+    border-radius: 20px;
+    padding: 2px 15px;
+    color: #1a1a1a;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Fira Sans', sans-serif;
+  }
+  .dev-card.green .dev-card-header,
+  .dev-card.green::before,
+  .dev-card.green::after {
+    background-color: var(--green);
+  }
+  .dev-card.orange .dev-card-header,
+  .dev-card.orange::before,
+  .dev-card.orange::after {
+    background-color: var(--orange);
+  }
+  .dev-card.blue .dev-card-header,
+  .dev-card.blue::before,
+  .dev-card.blue::after {
+    background-color: var(--teal);
+  }
+  .dev-card.yellow .dev-card-header,
+  .dev-card.yellow::before,
+  .dev-card.yellow::after {
+    background-color: var(--yellow);
+  }
+  @media screen and (max-width: 1200px) {
+    #meettheteam {
+      padding: 100px 64px;
+    }
+  }
+  @media screen and (max-width: 992px) {
+    #meettheteam {
+      padding: 100px 64px;
+    }
+    .container {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      row-gap: 32px;
+    }
+  }
+  @media screen and (max-width: 768px) {
+    #meettheteam {
+      padding: 100px 32px;
+    }
+  }
+  @media screen and (max-width: 576px) {
+    #meettheteam {
+      padding: 100px 20px;
+    }
+    .dev-card {
+      width: 100%;
+      min-width: 260px;
+      max-width: 400px;
+    }
+  }
+</style>
+{% endblock %} {% block scripts %} {% endblock %} {% block content %}
+<div id="meettheteam">
+  <h1 class="title">
+    <span class="filled1">Meet the </span><span class="filled2">Team</span>
+  </h1>
+  <div class="container">
+    <div class="dev-card green">
+      <div class="dev-card-header">
+        <h2>Project Overseer</h2>
+      </div>
+      <div class="dev-card-body">
+        <h1>Beaux Nathania Immanuelle Consunji</h1>
+        <div class="dev-card-tags">
+          <span>4th Year</span>
+          <span>BS CS</span>
+        </div>
+      </div>
+    </div>
+    <div class="dev-card green">
+      <div class="dev-card-header">
+        <h2>Asst. Project Overseer</h2>
+      </div>
+      <div class="dev-card-body">
+        <h1>Ken Jonree Tabo</h1>
+        <div class="dev-card-tags">
+          <span>3rd Year</span>
+          <span>BS CS</span>
+        </div>
+      </div>
+    </div>
+    <div class="dev-card orange">
+      <div class="dev-card-header">
+        <h2>Back-end Developer</h2>
+      </div>
+      <div class="dev-card-body">
+        <h1>Anthony Deocadiz Jr.</h1>
+        <div class="dev-card-tags">
+          <span>3rd Year</span>
+          <span>BS CS</span>
+        </div>
+      </div>
+    </div>
+    <div class="dev-card orange">
+      <div class="dev-card-header">
+        <h2>Back-end Developer</h2>
+      </div>
+      <div class="dev-card-body">
+        <h1>Ronan Rawnsle Despojo</h1>
+        <div class="dev-card-tags">
+          <span>3rd Year</span>
+          <span>BS MIS</span>
+        </div>
+      </div>
+    </div>
+    <div class="dev-card yellow">
+      <div class="dev-card-header">
+        <h2>Front-end Developer</h2>
+      </div>
+      <div class="dev-card-body">
+        <h1>Paige Carbonell</h1>
+        <div class="dev-card-tags">
+          <span>3rd Year</span>
+          <span>BS CS</span>
+        </div>
+      </div>
+    </div>
+    <div class="dev-card yellow">
+      <div class="dev-card-header">
+        <h2>Front-end Developer</h2>
+      </div>
+      <div class="dev-card-body">
+        <h1>Joshua Zapico</h1>
+        <div class="dev-card-tags">
+          <span>4th Year</span>
+          <span>BS CS</span>
+        </div>
+      </div>
+    </div>
+    <div class="dev-card blue">
+      <div class="dev-card-header">
+        <h2>UI/UX Designer / Front-end Developer</h2>
+      </div>
+      <div class="dev-card-body">
+        <h1>Hanzo Ricardo Castillo</h1>
+        <div class="dev-card-tags">
+          <span>3rd Year</span>
+          <span>BS CS</span>
+        </div>
+      </div>
+    </div>
+    <div class="dev-card blue">
+      <div class="dev-card-header">
+        <h2>Test Manager / Developer</h2>
+      </div>
+      <div class="dev-card-body">
+        <h1>Roxanne Silvallana</h1>
+        <div class="dev-card-tags">
+          <span>5th Year</span>
+          <span>BS CS</span>
+        </div>
+      </div>
+    </div>
+    <div class="dev-card blue">
+      <div class="dev-card-header">
+        <h2>Systems Documentation Officer</h2>
+      </div>
+      <div class="dev-card-body">
+        <h1>Mikylla Cherrizse Cayago</h1>
+        <div class="dev-card-tags">
+          <span>3rd Year</span>
+          <span>BS CS</span>
+        </div>
+      </div>
+    </div>
+    <div class="dev-card green">
+      <div class="dev-card-header">
+        <h2>Adviser</h2>
+      </div>
+      <div class="dev-card-body">
+        <h1>Romell Ian De La Cruz</h1>
+        <div class="dev-card-tags">
+          <span>Faculty</span>
+          <span>DISCS</span>
+        </div>
+      </div>
+    </div>
+    <div class="dev-card green">
+      <div class="dev-card-header">
+        <h2>Project Manager</h2>
+      </div>
+      <div class="dev-card-body">
+        <h1>Dan Mark Restoles</h1>
+        <div class="dev-card-tags">
+          <span>Faculty</span>
+          <span>DISCS</span>
+        </div>
+      </div>
+    </div>
+    <div class="dev-card green">
+      <div class="dev-card-header">
+        <h2>Asst. Project Manager</h2>
+      </div>
+      <div class="dev-card-body">
+        <h1>Gerick Jeremiah Ñino Go</h1>
+        <div class="dev-card-tags">
+          <span>Faculty</span>
+          <span>DISCS</span>
+        </div>
+      </div>
+    </div>
+    <div class="dev-card green">
+      <div class="dev-card-header">
+        <h2>Moderator</h2>
+      </div>
+      <div class="dev-card-body">
+        <h1>Jessica Sugay</h1>
+        <div class="dev-card-tags">
+          <span>Faculty</span>
+          <span>DISCS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

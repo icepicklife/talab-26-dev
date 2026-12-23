@@ -1,0 +1,122 @@
+.page-numbers {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 12px;
+}
+
+.page-numbers .num {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: center;
+    color: var(--teal);
+    font-weight: 500;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: 0.18s;
+    flex: 0 0 auto;
+}
+
+.page-numbers .num.active {
+    color: var(--white);
+    background-color: var(--teal);
+}
+
+.page-numbers .num.ellipsis {
+    color: var(--teal);
+    cursor: default;
+    pointer-events: none;
+}
+
+.page-numbers .num:not(.active):not(.ellipsis):hover {
+    background-color: var(--teal-10);
+    cursor: pointer;
+}
+
+.page-numbers [class^="arrow"] {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--teal);
+    border-radius: 50%;
+    background-size: 24px 24px;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: 0.3s;
+}
+
+.page-numbers [class^="arrow"]:hover {
+    background-color: var(--teal-10);
+    cursor: pointer;
+}
+
+.page-numbers [class^="arrow"].disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.page-numbers [class^="arrow"].disabled:hover {
+    background-color: transparent;
+}
+
+.page-numbers .arrow-left {
+    background-image: url("../arrow-left.svg");
+}
+
+.page-numbers .arrow-right {
+    background-image: url("../arrow-right.svg");
+}
+
+@media (max-width: 480px) {
+    .page-numbers {
+        column-gap: 8px;
+        justify-content: flex-start;
+    }
+
+    .page-numbers .num {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+
+    .page-numbers .num.active {
+        border-radius: 8px;
+    }
+
+    .page-numbers [class^="arrow"] {
+        width: 36px;
+        height: 36px;
+        background-size: 18px 18px;
+    }
+
+    .page-numbers .num.ellipsis {
+        display: inline-flex;
+        width: auto;
+        padding: 0 6px;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 799px) {
+    .page-numbers {
+        column-gap: 12px;
+    }
+
+    .page-numbers .num {
+        width: 48px;
+        height: 48px;
+        font-size: 15px;
+    }
+
+    .page-numbers [class^="arrow"] {
+        width: 38px;
+        height: 38px;
+    }
+}

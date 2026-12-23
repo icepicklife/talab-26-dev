@@ -1,0 +1,119 @@
+{% extends 'base.html' %} {% load static %}
+
+{% block styles %}
+<style>
+  #dev-container {
+    position: relative; 
+    overflow: hidden; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+    padding-top: 10%;
+    overflow: hidden;
+    height: 50vh;
+}
+
+.content-container {
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+    gap: 1rem; 
+    z-index: 1;
+}
+
+#dev-container h1 {
+    font-size: var(--big-header-font-size); 
+    letter-spacing: var(--big-header-letter-spacing);
+    font-weight: 400;
+}
+
+.green-text {
+    color: var(--green);
+}
+
+.teal-text {
+    color: var(--teal);
+}
+
+.leftshape {
+  position: absolute;
+  bottom: 0; 
+  left: 0;
+  transform: rotate(90deg);
+  width: 8vw;
+}
+
+.upshape {
+  position: absolute;
+  bottom: 0;
+  right: -9vw;
+  transform: rotate(90deg) rotate(80deg);
+  width: 35vw;
+  max-width: 450px;
+  z-index: -1;
+  padding-bottom: -5vh;
+}
+
+.text-container {
+    text-align: center; 
+}
+
+.desc {
+    padding: 1rem 0; 
+}
+
+@media screen and (max-width: 1200px) {
+    #dev-container {
+        padding: 124px 128px 100px; 
+    }
+}
+
+@media screen and (max-width: 992px) {
+    #dev-container {
+        padding: 124px 48px 100px; 
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #dev-container {
+        padding: 124px 32px 100px; 
+    }
+    
+    #dev-container .desc {
+        margin-left: 0;
+        margin-right: 0; 
+    }
+    
+    .leftshape, .upshape {
+      display: none;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    #dev-container {
+        padding: 124px 20px 100px; 
+    }
+
+    .leftshape, .upshape {
+        display: none;
+    }
+}
+</style>
+
+{% endblock %}
+{% block content %}
+
+<div id="dev-container">
+  <div class="content-container"> 
+      <img src="{% static 'components/talab24components/Circle Group 1.webp' %}" class="upshape" alt="Group of Circles" />
+      <div class="text-container"> 
+          <h1>
+              <span>Oops, something went wrong.</span>
+          </h1>
+          <p class="desc">Please refresh the page. For more assistance, message the <a href="https://www.facebook.com/AteneoTALAB" class="link teal">Facebook Page.</a></p>
+      </div>
+  </div>
+  <img src="{% static 'components/talab24components/Old Group.webp' %}" class="leftshape" alt="Group of Circles" />
+</div>
+
+{% endblock %}

@@ -1,0 +1,15 @@
+.back-button {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    gap: 20px;
+    width: fit-content;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+}
+
+.back-button:hover {
+    color: var(--teal-70);
+    border-bottom: 2px solid var(--teal-70);
+}

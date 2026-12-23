@@ -1,0 +1,312 @@
+{% extends 'base.html' %} {% load static %} {% block title %}Home | {{ block.super }}{% endblock %} {% block styles %}
+<style>
+
+  :root {
+    --orange: #dd702d;
+    --teal: #73cbe1;
+    --green: #8cb33d;
+    --yellow: #f7c556;
+    --subtext-gray: #4b4b4b;
+    --subtext-blue: #09497d;
+    --spacing: 7rem;
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  @font-face {
+    font-family: 'KK Topo';
+    src: url('/static/fonts/KK-Topo-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: 'Lunchtype 22 Medium';
+    src: url('/static/fonts/lunchtype22.medium.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: 'Lunchtype 22 Regular';
+    src: url('/static/fonts/lunchtype22.regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  @media screen and (max-width: 992px) {
+    #r-1 {
+      flex-direction: column-reverse;
+    }
+
+    #r-1 .logo {
+      margin-block: 0;
+    }
+
+    #r-2 {
+      flex-direction: column-reverse;
+    }
+
+    #r-2 .logo {
+      margin-block: 0;
+    }
+
+    #r-3 {
+      flex-direction: column;
+    }
+
+    #r-3 .logo {
+      margin-block: 0;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .full-width {
+      width: 100%;
+    }
+  }
+
+  @media screen and (max-width: 576px) {
+    .full-width {
+      width: 100%;
+    }
+
+    .hero {
+      --hero-arrow-height: 2.5rem;
+      column-gap: 0.5rem;
+    }
+  }
+
+  .page-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .flex-base {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 4rem auto;
+    padding-inline: 2rem;
+    max-width: 75rem;
+    gap: 4rem;
+  }
+
+  .flex-base.page-wrapper {
+    margin-block: 1rem 4rem;
+    gap: 6rem;
+  }
+
+  .page-wrapper > .flex-base {
+    margin-block: 1rem;
+    gap: 2rem;
+  }
+
+  #r-1 {
+    max-width: 50rem;
+    flex-direction: column;
+  }
+
+  .hero {
+    --hero-arrow-cyan: var(--cyan);
+    --hero-arrow-pink: var(--pink);
+    --hero-arrow-opacity: 0.90;
+    --hero-shaft-ratio: 0.4565;
+    --hero-arrow-height: clamp(3rem, 1.5rem + 5vw, 6rem);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(0.75rem, 3vw, 2.5rem);
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    overflow: hidden;
+  }
+
+  .hero .welcome {
+    margin: 0;
+    font-family: 'KK Topo', sans-serif;
+    font-size: calc(var(--header-font-size) * 1.25);
+    letter-spacing: var(--header-letter-spacing);
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .hero .welcome-text {
+    color: var(--cyan);
+  }
+
+  .hero .talab-text {
+    color: var(--pink);
+  }
+
+  .hero-arrow {
+    display: flex;
+    align-items: center;
+    height: var(--hero-arrow-height);
+    opacity: var(--hero-arrow-opacity);
+  }
+
+  .hero-arrow.left {
+    justify-content: flex-end;
+  }
+
+  .hero-arrow .shaft {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: calc(var(--hero-arrow-height) * var(--hero-shaft-ratio));
+  }
+
+  .hero-arrow.left .shaft {
+    background: var(--hero-arrow-cyan);
+  }
+
+  .hero-arrow.right .shaft {
+    background: var(--hero-arrow-pink);
+  }
+
+  .hero-arrow .head {
+    flex: none;
+    height: 100%;
+    width: auto;
+  }
+
+  .hero-arrow.left .head {
+    margin-left: -1px;
+  }
+
+  .hero-arrow.right .head {
+    margin-right: -1px;
+  }
+
+
+
+  #r-1 .desc {
+    font-family: 'Lunchtype 22 Medium', sans-serif;
+    margin-block: 1.5rem;
+    line-height: 1.5;
+    max-width: 50rem;
+    text-align: justify;
+  }
+
+  #r-2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  #r-2 .button-group {
+    display: flex;
+    flex-flow: row wrap;
+    column-gap: 2rem;
+    row-gap: 0.5rem;
+  }
+
+  #r-2 .button-group .button {
+    font-family: 'KK Topo', sans-serif;
+    border-radius: 0.75rem;
+  }
+
+  #r-2 .button-group .teal {
+    border: var(--teal) 1px solid;
+    color: #3F899C;
+  }
+
+  .flex-base .logo {
+    width: 100%;
+    max-width: 21.5rem;
+  }
+
+  #r-3 {
+    margin-bottom: 6rem;
+    flex-direction: column;
+  }
+
+  #r-3 .logo {
+    max-width: 20rem;
+  }
+
+  .paragraph {
+    font-family: 'Lunchtype 22 Regular', sans-serif;
+    font-style: normal;
+    max-width: 50rem;
+    text-align: justify;
+    line-height: 1.3rem;
+  }
+
+  .pill-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .pill {
+    display: flex;
+    padding-inline: 3rem;
+  }
+
+  .text {
+    font-family: 'KK Topo', sans-serif;
+    font-size: clamp(2rem, 1rem + 5vw, 7rem);
+    font-weight: 800;
+  }
+</style>
+
+{% endblock %} {% block scripts %} {% endblock %} {% block content %}
+<section class="hero">
+  <div class='hero-arrow left' aria-hidden="true">
+    <span class="shaft"></span>
+    <img src="{% static "components/talab26components/hero-arrow-blue.svg" %}" alt="" class="head">
+  </div>
+
+  <h1 class="welcome">
+    <span class="welcome-text">Welcome to</span><br>
+    <span class="talab-text">TALAB 2026</span>
+  </h1>
+
+  <div class='hero-arrow right' aria-hidden='true'>
+    <img src="{% static "components/talab26components/hero-arrow-pink.svg" %}" alt="" class="head">
+    <span class="shaft"></span>
+  </div>
+</section>
+
+<div class="flex-base page-wrapper">
+<div class="flex-base" id="r-1">
+  <p class="desc">
+    Talakayang Alay sa Bayan (TALAB) is Ateneo de Manila University’s flagship college-wide engagement program and a living expression of the University’s commitment to form persons-for-and-with-others. Organized through the Office of the Assistant Vice President for Social and Environmental Engagement for Development and Sustainability (OAVP-SEEDS) under the Mission Integration cluster, TALAB creates opportunities for the Ateneo community to engage meaningfully with the realities, challenges, and aspirations of the Filipino society.<br><br>
+    Rooted in the spirit of Lux in Domino (Light in the Lord), TALAB transforms learning by setting aside regular academic activities in favor of experiences that foster dialogue, reflection, service, and collective action. It is a space where students, employees, and partners encounter diverse perspectives, deepen their understanding of urgent social issues, and explore how they can contribute to the common good.
+  </p>
+</div>
+
+<div class="flex-base" id="r-2">
+  <img src="{% static 'logos/SVG/TALAB_2026_CYAN.svg' %}" alt="TALAB 2026 logo" class="logo">
+  <div class="button-group">
+    {% if not request.user.is_authenticated %}
+    <a href="/google-login" class="button-anchor full-width">
+      <button class="button m filled cyan enabled full-width">Login to Enlist</button>
+    </a>
+    {% else %}
+    <a href="/enlist" class="button-anchor full-width">
+      <button class="button m filled cyan enabled full-width">Enlist Now</button>
+    </a>
+    {% endif %}
+    <a href="/batching" class="button-anchor full-width">
+      <button class="button m outlined teal enabled full-width">Check My Batch Number</button>
+    </a>
+  </div>
+</div>
+
+<div class="flex-base" id="r-3">
+  <img src="{% static 'logos/SVG/TALAB_2026_THEME_LOGO.svg' %}" alt="TALAB 2026 logo" class="logo">
+  <p class="paragraph">
+    This year’s theme invites us to see our cultural, economic, social, and political differences as opportunities to build a stronger and more compassionate community. At a time when division often seems easier than understanding, the theme challenges us to become active contributors to the common good—or simply put, to be villagers to our village—by recognizing that our diverse identities, experiences, and perspectives should become the very foundations of lasting solidarity.
+    <br><br>
+    Together, these inspirations invite us to reflect on what it means to become a people capable of genuine encounter and shared purpose. They challenge us to move beyond the comfort of familiarity and the limits of convenience, embracing instead the deeper vocation of being truly for and with one another by building solidarity not despite our differences, but through them.
+    </p>
+</div>
+</div>
+
+{% include 'more-info.html' %} {% endblock %}

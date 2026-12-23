@@ -1,0 +1,41 @@
+{% load static %}
+
+<div id="schedule-filter-modal">
+    <div class="date-group">
+        <p class="label">Date</p>
+        <div class="row-group">
+            <div class="group">
+                <label for="start_date">From</label>
+                <input type="date" name="start_date" id="start_date">
+            </div>
+            <div class="group">
+                <label for="end_date">To</label>
+                <input type="date" name="end_date" id="end_date">
+            </div>
+        </div>
+    </div>
+
+    <div class="time-group">
+        <p class="label">Time</p>
+        <div class="row-group" id="time-row-1">
+            <div class="group">
+                <label for="start_time-1">From</label>
+                <input type="time" name="start_time-1" id="start_time-1">
+            </div>
+            <div class="group">
+                <label for="end_time-1">To</label>
+                <input type="time" name="end_time-1" id="end_time-1">
+            </div>
+            <img id="add_time-1" class="plus" src="{% static 'icons/plus.svg' %}" alt="add time" onclick="schedule_filter_add_time_handler(1)" />
+        </div>
+    </div>
+
+    <div class="sort-group">
+        <p class="label">Sort by</p>
+        <div class="row-group">
+            <button class="button blue s outlined selected">Date</button>
+            <button class="button blue s outlined enabled">Time</button>
+            <button class="button blue s outlined enabled">Venue</button>
+        </div>
+    </div>
+</div>
